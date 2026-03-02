@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carbon AI - 碳排放管理</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      line-height: 1.6;
+    }
+
+    .header {
+      background-color: white;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      padding: 15px 0;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-size: 24px;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    .logo img {
+      margin-right: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+
+    .nav-links li {
+      margin: 0 15px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #333;
+      font-size: 14px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+    }
+
+    .language-selector {
+      margin-right: 20px;
+    }
+
+    .language-selector a {
+      text-decoration: none;
+      color: #333;
+      margin: 0 5px;
+      font-size: 14px;
+    }
+
+    .phone-number {
+      margin-right: 20px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .demo-button {
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .hero {
+      position: relative;
+      height: 100vh;
+      background-image: url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+    }
+
+    .consult-button {
+      background-color: #4caf50;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="nav-container">
+      <div class="logo">
+        <img
+          src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBkPSJNNTAgMTBDMjMuNSAxMCAxMCAzMy41IDEwIDYwczEzLjUgNTAgNTAgNTAgNTAtMTMuNSA1MC01MC0xMy41LTUwLTUwLTUwem0tMTUgMzBjLTggMC0xNS03LTE1LTE1czctMTUgMTUtMTUgMTUgNyAxNSAxNS03IDE1LTE1LTE1em0xNS03LjVjLTMuMzEgMC02LTIuNjktNi02czIuNjktNiA2LTYgNiAyLjY5IDYgNi0yLjY5IDYtNiA2em0wIDE1Yy0zLjMxIDAtNi0yLjY5LTYtNnMyLjY5LTYgNi02IDYgMi42OSA2IDYtMi42OSA2LTYgNnptMTUgMC03LjVjLTMuMzEgMC02LTIuNjktNi02czIuNjktNiA2LTYgNiAyLjY5IDYgNi0yLjY5IDYtNiA2em0wIDE1Yy0zLjMxIDAtNi0yLjY5LTYtNnMyLjY5LTYgNi02IDYgMi42OSA2IDYtMi42OSA2LTYgNnoiIGZpbGw9IiMyZTdkMzIiLz48L3N2Zz4="
+          alt="Carbon AI" width="30" height="30">
+        Carbon AI
+      </div>
+      <ul class="nav-links">
+        <li><a href="#">零碳园区</a></li>
+        <li><a href="cbam.html">CBAM计算</a></li>
+        <li><a href="珠小碳_new.html">碳普惠</a></li>
+        <li><a href="#">合作咨询</a></li>
+        <li><a href="#">关于我们</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="language-selector">
+          <a href="#">CN</a>
+          <a href="#">EN</a>
+        </div>
+        <div class="phone-number">400-80-14067</div>
+        <button class="demo-button">预约演示</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h1>没有量化，就没有管理</h1>
+      <p>量化碳排放永远是碳排放管理的重中之重，清楚地知道碳排放现状以及在行业中所处的位置之后，才有可能有的放矢地采取减排措施。</p>
+      <button class="consult-button">立即咨询</button>
+    </div>
+  </section>
+</body>
+
+</html>

@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CBAM碳数据填报 | Carbon AI</title>
+  <style>
+    :root {
+      --primary-50: #f0fdf4;
+      --primary-100: #dcfce7;
+      --primary-200: #bbf7d0;
+      --primary-300: #86efac;
+      --primary-400: #4ade80;
+      --primary-500: #22c55e;
+      --primary-600: #16a34a;
+      --primary-700: #15803d;
+      --primary-800: #166534;
+      --primary-900: #14532d;
+      --tech-500: #06b6d4;
+      --tech-600: #0891b2;
+      --tech-700: #0e7490;
+      --tech-800: #155e75;
+      --neutral-50: #f9fafb;
+      --neutral-100: #f3f4f6;
+      --neutral-200: #e5e7eb;
+      --neutral-300: #d1d5db;
+      --neutral-400: #9ca3af;
+      --neutral-500: #6b7280;
+      --neutral-600: #4b5563;
+      --neutral-700: #374151;
+      --neutral-800: #1f2937;
+      --neutral-900: #111827;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --radius-sm: 0.25rem;
+      --radius-md: 0.375rem;
+      --radius-lg: 0.5rem;
+      --radius-xl: 0.75rem;
+      --radius-2xl: 1rem;
+      --radius-full: 9999px;
+      --text-sm: 0.875rem;
+      --text-base: 1rem;
+      --text-lg: 1.125rem;
+      --text-xl: 1.25rem;
+      --text-2xl: 1.5rem;
+      --text-3xl: 1.875rem;
+      --text-4xl: 2.25rem;
+      --text-5xl: 3rem;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-accent: 'Arial', sans-serif;
+      --font-title: 'Arial', sans-serif;
+      --leading-tight: 1.25;
+      --leading-normal: 1.5;
+      --leading-relaxed: 1.625;
+      --font-light: 300;
+      --font-normal: 400;
+      --font-medium: 500;
+      --font-semibold: 600;
+      --font-bold: 700;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: linear-gradient(135deg, var(--primary-50) 0%, #f0f9ff 100%);
+      min-height: 100vh;
+      color: var(--neutral-800);
+      line-height: var(--leading-relaxed);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .header {
+      text-align: center;
+      padding: 40px 20px;
+      background: linear-gradient(135deg, var(--primary-700) 0%, var(--tech-800) 100%);
+      color: white;
+      border-radius: var(--radius-2xl);
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(5%, 5%) rotate(1deg); }
+      50% { transform: translate(0, 10%) rotate(0deg); }
+      75% { transform: translate(-5%, 5%) rotate(-1deg); }
+    }
+
+    .header h1 {
+      font-size: var(--text-4xl);
+      font-weight: var(--font-bold);
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .header p {
+      font-size: var(--text-lg);
+      opacity: 0.95;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-bar {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 16px 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--neutral-600);
+      font-weight: var(--font-medium);
+      padding: 8px 16px;
+      border-radius: var(--radius-lg);
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-100);
+      color: var(--primary-700);
+      transform: translateY(-1px);
+    }
+
+    .nav-link.active {
+      background: var(--primary-600);
+      color: white;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: var(--radius-lg);
+      font-weight: var(--font-semibold);
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-700) 100%);
+      color: white;
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-700) 0%, var(--primary-800) 100%);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--primary-700);
+      border: 2px solid var(--primary-300);
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-50);
+      border-color: var(--primary-500);
+      transform: translateY(-1px);
+    }
+
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .form-section {
+      background: white;
+      border-radius: var(--radius-2xl);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .form-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-500), var(--tech-500));
+    }
+
+    .section-title {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-bold);
+      color: var(--neutral-800);
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-weight: var(--font-medium);
+      color: var(--neutral-700);
+      font-size: var(--text-sm);
+    }
+
+    .form-input {
+      padding: 14px 18px;
+      border: 2px solid var(--neutral-200);
+      border-radius: var(--radius-lg);
+      font-size: var(--text-base);
+      transition: all 0.3s ease;
+      background: var(--neutral-50);
+    }
+
+    .form-input:focus {
+      border-color: var(--primary-500);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+      background: white;
+      outline: none;
+    }
+
+    .form-select {
+      padding: 14px 18px;
+      border: 2px solid var(--neutral-200);
+      border-radius: var(--radius-lg);
+      font-size: var(--text-base);
+      transition: all 0.3s ease;
+      background: var(--neutral-50);
+      cursor: pointer;
+    }
+
+    .form-select:focus {
+      border-color: var(--primary-500);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+      background: white;
+      outline: none;
+    }
+
+    .form-textarea {
+      padding: 14px 18px;
+      border: 2px solid var(--neutral-200);
+      border-radius: var(--radius-lg);
+      font-size: var(--text-base);
+      transition: all 0.3s ease;
+      background: var(--neutral-50);
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .form-textarea:focus {
+      border-color: var(--primary-500);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+      background: white;
+      outline: none;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .form-row .form-group {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .info-box {
+      background: linear-gradient(135deg, var(--tech-50) 0%, var(--primary-50) 100%);
+      border: 1px solid var(--tech-100);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .info-box-icon {
+      font-size: 24px;
+      color: var(--tech-600);
+      flex-shrink: 0;
+    }
+
+    .info-box-content {
+      flex: 1;
+    }
+
+    .info-box-title {
+      font-weight: var(--font-semibold);
+      color: var(--tech-800);
+      margin-bottom: 4px;
+    }
+
+    .info-box-text {
+      color: var(--neutral-600);
+      font-size: var(--text-sm);
+    }
+
+    .progress-steps {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .progress-steps::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--neutral-200);
+      transform: translateY(-50%);
+      z-index: 0;
+    }
+
+    .progress-line {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary-500), var(--tech-500));
+      transform: translateY(-50%);
+      z-index: 1;
+      transition: width 0.3s ease;
+      width: 33%;
+    }
+
+    .step {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: white;
+      border: 2px solid var(--neutral-200);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--font-semibold);
+      color: var(--neutral-500);
+      transition: all 0.3s ease;
+    }
+
+    .step.active .step-number {
+      background: var(--primary-600);
+      border-color: var(--primary-600);
+      color: white;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+    }
+
+    .step.completed .step-number {
+      background: var(--primary-500);
+      border-color: var(--primary-500);
+      color: white;
+    }
+
+    .step-label {
+      font-size: var(--text-sm);
+      font-weight: var(--font-medium);
+      color: var(--neutral-600);
+      text-align: center;
+    }
+
+    .step.active .step-label {
+      color: var(--primary-700);
+    }
+
+    .step.completed .step-label {
+      color: var(--primary-600);
+    }
+
+    .table-section {
+      background: white;
+      border-radius: var(--radius-2xl);
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      margin-top: 32px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    .data-table th {
+      background: var(--neutral-50);
+      padding: 16px;
+      text-align: left;
+      font-weight: var(--font-semibold);
+      color: var(--neutral-700);
+      border-bottom: 2px solid var(--neutral-200);
+    }
+
+    .data-table td {
+      padding: 16px;
+      border-bottom: 1px solid var(--neutral-100);
+      color: var(--neutral-700);
+    }
+
+    .data-table tr:hover {
+      background: var(--neutral-50);
+    }
+
+    .status-badge {
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: var(--text-sm);
+      font-weight: var(--font-medium);
+    }
+
+    .status-success {
+      background: var(--primary-100);
+      color: var(--primary-700);
+    }
+
+    .status-warning {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-error {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .footer {
+      background: var(--neutral-800);
+      color: var(--neutral-300);
+      border-radius: var(--radius-2xl);
+      padding: 40px 32px;
+      margin-top: 64px;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .footer h3 {
+      color: white;
+      font-size: var(--text-xl);
+      margin-bottom: 16px;
+    }
+
+    .footer p {
+      margin-bottom: 24px;
+      opacity: 0.8;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .footer-link {
+      color: var(--neutral-300);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-size: var(--text-sm);
+    }
+
+    .footer-link:hover {
+      color: var(--primary-400);
+    }
+
+    .footer-copyright {
+      font-size: var(--text-sm);
+      opacity: 0.6;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 16px;
+      }
+
+      .header {
+        padding: 32px 16px;
+        margin-bottom: 24px;
+      }
+
+      .header h1 {
+        font-size: var(--text-3xl);
+      }
+
+      .nav-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      .nav-links {
+        justify-content: center;
+      }
+
+      .form-section {
+        padding: 24px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .form-actions {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .table-section {
+        padding: 24px;
+        overflow-x: auto;
+      }
+
+      .data-table {
+        min-width: 600px;
+      }
+
+      .progress-steps {
+        font-size: var(--text-xs);
+      }
+
+      .step-number {
+        width: 32px;
+        height: 32px;
+        font-size: var(--text-sm);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .header h1 {
+        font-size: var(--text-2xl);
+      }
+
+      .section-title {
+        font-size: var(--text-xl);
+      }
+
+      .form-section {
+        padding: 16px;
+      }
+
+      .table-section {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>🌍 CBAM碳数据填报系统</h1>
+      <p>符合2026年欧盟碳关税要求的企业碳数据申报平台</p>
+    </header>
+
+    <nav class="nav-bar">
+      <div class="nav-links">
+        <a href="index.html" class="nav-link">首页</a>
+        <a href="#" class="nav-link active">碳数据填报</a>
+        <a href="#" class="nav-link">历史记录</a>
+        <a href="#" class="nav-link">数据分析</a>
+        <a href="#" class="nav-link">帮助中心</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-outline">保存草稿</button>
+        <button class="btn btn-primary">提交申报</button>
+      </div>
+    </nav>
+
+    <main class="main-content">
+      <div class="progress-steps">
+        <div class="progress-line" style="width: 33%;"></div>
+        <div class="step active">
+          <div class="step-number">1</div>
+          <div class="step-label">基本信息</div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-label">产品信息</div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-label">碳排放数据</div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-label">提交确认</div>
+        </div>
+      </div>
+
+      <section class="form-section">
+        <div class="info-box">
+          <div class="info-box-icon">ℹ️</div>
+          <div class="info-box-content">
+            <div class="info-box-title">重要提示</div>
+            <div class="info-box-text">根据2026年欧盟碳边境调节机制(CBAM)要求，企业需如实申报产品碳排放量。数据将用于计算碳关税，请确保信息准确完整。</div>
+          </div>
+        </div>
+
+        <h2 class="section-title">📋 企业基本信息</h2>
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="company-name">企业名称 *</label>
+            <input type="text" id="company-name" class="form-input" placeholder="请输入企业全称" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="company-code">统一社会信用代码 *</label>
+            <input type="text" id="company-code" class="form-input" placeholder="请输入18位统一社会信用代码" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="contact-person">联系人 *</label>
+            <input type="text" id="contact-person" class="form-input" placeholder="请输入联系人姓名" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="contact-phone">联系电话 *</label>
+            <input type="tel" id="contact-phone" class="form-input" placeholder="请输入联系电话" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="email">电子邮箱 *</label>
+            <input type="email" id="email" class="form-input" placeholder="请输入电子邮箱" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="industry">所属行业 *</label>
+            <select id="industry" class="form-select" required>
+              <option value="">请选择行业</option>
+              <option value="steel">钢铁</option>
+              <option value="aluminum">铝</option>
+              <option value="cement">水泥</option>
+              <option value="fertilizers">肥料</option>
+              <option value="electricity">电力</option>
+              <option value="hydrogen">氢</option>
+              <option value="other">其他</option>
+            </select>
+          </div>
+        </div>
+
+        <h2 class="section-title">📦 产品信息</h2>
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="product-name">产品名称 *</label>
+            <input type="text" id="product-name" class="form-input" placeholder="请输入产品名称" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="product-code">产品编码 *</label>
+            <input type="text" id="product-code" class="form-input" placeholder="请输入产品编码" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="product-category">产品类别 *</label>
+            <select id="product-category" class="form-select" required>
+              <option value="">请选择产品类别</option>
+              <option value="steel-products">钢铁产品</option>
+              <option value="aluminum-products">铝产品</option>
+              <option value="cement-products">水泥产品</option>
+              <option value="fertilizer-products">肥料产品</option>
+              <option value="electricity-products">电力产品</option>
+              <option value="hydrogen-products">氢产品</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="export-country">出口国家/地区 *</label>
+            <select id="export-country" class="form-select" required>
+              <option value="">请选择出口国家/地区</option>
+              <option value="eu">欧盟</option>
+              <option value="other">其他</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="production-volume">生产数量 *</label>
+            <div class="form-row">
+              <input type="number" id="production-volume" class="form-input" placeholder="请输入数量" required>
+              <input type="text" id="unit" class="form-input" placeholder="单位" required>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="production-period">生产周期 *</label>
+            <div class="form-row">
+              <input type="date" id="period-start" class="form-input" required>
+              <input type="date" id="period-end" class="form-input" required>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="section-title">📊 碳排放数据</h2>
+        
+        <div class="info-box">
+          <div class="info-box-icon">💡</div>
+          <div class="info-box-content">
+            <div class="info-box-title">数据要求</div>
+            <div class="info-box-text">请按照CBAM指南要求填写碳排放数据，包括直接排放和间接排放。如使用第三方核查报告，请上传相关证明文件。</div>
+          </div>
+        </div>
+
+        <div class="info-box" style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); border-color: #bfdbfe;">
+          <div class="info-box-icon">🔍</div>
+          <div class="info-box-content">
+            <div class="info-box-title">OCR识别功能</div>
+            <div class="info-box-text">上传核查报告或监测文件，系统将自动识别并填充碳数据，提高申报效率和准确性。</div>
+          </div>
+        </div>
+
+        <div class="form-section" style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border: 2px dashed #cbd5e1; margin-bottom: 24px;">
+          <h3 style="font-size: var(--text-xl); font-weight: var(--font-bold); color: var(--neutral-700); margin-bottom: 20px; display: flex; align-items: center; gap: 8px;">📄 文档识别</h3>
+          
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="ocr-file">上传文件</label>
+              <input type="file" id="ocr-file" class="form-input" accept=".pdf,.jpg,.jpeg,.png">
+              <small style="color: var(--neutral-500); font-size: var(--text-sm);">支持PDF、JPG、PNG格式，最大5MB</small>
+            </div>
+            
+            <div class="form-group">
+              <label for="document-type">文档类型</label>
+              <select id="document-type" class="form-select">
+                <option value="verification-report">核查报告</option>
+                <option value="monitoring-report">监测报告</option>
+                <option value="emission-inventory">排放清单</option>
+                <option value="other">其他文档</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 16px; margin: 24px 0;">
+            <button id="ocr-scan-btn" class="btn btn-primary">
+              <span>📷 开始识别</span>
+            </button>
+            <button id="ocr-clear-btn" class="btn btn-outline">
+              <span>🗑️ 清除结果</span>
+            </button>
+          </div>
+
+          <div id="ocr-result" style="display: none; background: white; border-radius: var(--radius-lg); padding: 20px; border: 1px solid var(--neutral-200); margin-top: 20px;">
+            <h4 style="font-size: var(--text-lg); font-weight: var(--font-semibold); color: var(--neutral-800); margin-bottom: 16px;">识别结果</h4>
+            <div id="ocr-result-content" style="margin-bottom: 20px;">
+              <!-- 识别结果将显示在这里 -->
+            </div>
+            <button id="ocr-fill-btn" class="btn btn-primary" style="width: 100%;">
+              <span>📋 填充到表单</span>
+            </button>
+          </div>
+
+          <div id="ocr-loading" style="display: none; text-align: center; padding: 30px; background: var(--neutral-50); border-radius: var(--radius-lg); margin-top: 20px;">
+            <div style="font-size: 48px; margin-bottom: 16px;">🔄</div>
+            <p style="color: var(--neutral-600); font-size: var(--text-lg);">正在识别文档，请稍候...</p>
+            <div style="margin-top: 20px; width: 100%; height: 8px; background: var(--neutral-200); border-radius: 4px; overflow: hidden;">
+              <div id="ocr-progress" style="width: 0%; height: 100%; background: linear-gradient(90deg, var(--primary-500), var(--tech-500)); border-radius: 4px; transition: width 0.3s ease;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="direct-emissions">直接排放量 (tCO₂e) *</label>
+            <input type="number" id="direct-emissions" class="form-input" placeholder="请输入直接排放量" step="0.01" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="indirect-emissions">间接排放量 (tCO₂e) *</label>
+            <input type="number" id="indirect-emissions" class="form-input" placeholder="请输入间接排放量" step="0.01" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="total-emissions">总排放量 (tCO₂e) *</label>
+            <input type="number" id="total-emissions" class="form-input" placeholder="请输入总排放量" step="0.01" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="emission-intensity">碳排放强度 (tCO₂e/单位产品) *</label>
+            <input type="number" id="emission-intensity" class="form-input" placeholder="请输入碳排放强度" step="0.0001" required>
+          </div>
+          
+          <div class="form-group">
+            <label for="verification-method">核查方法 *</label>
+            <select id="verification-method" class="form-select" required>
+              <option value="">请选择核查方法</option>
+              <option value="third-party">第三方核查</option>
+              <option value="self-declaration">自我声明</option>
+              <option value="other">其他方法</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="verification-date">核查日期 *</label>
+            <input type="date" id="verification-date" class="form-input" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="remarks">备注说明</label>
+          <textarea id="remarks" class="form-textarea" placeholder="请输入其他需要说明的信息"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="attachments">附件上传</label>
+          <input type="file" id="attachments" class="form-input" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv">
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-outline">上一步</button>
+          <button class="btn btn-primary">下一步</button>
+        </div>
+      </section>
+
+      <section class="table-section">
+        <h2 class="section-title">📋 历史申报记录</h2>
+        
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>申报编号</th>
+              <th>申报日期</th>
+              <th>产品名称</th>
+              <th>排放量 (tCO₂e)</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>CBAM-2026-001</td>
+              <td>2026-01-15</td>
+              <td>热轧钢板</td>
+              <td>1,250.75</td>
+              <td><span class="status-badge status-success">已审核</span></td>
+              <td>
+                <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">查看</button>
+              </td>
+            </tr>
+            <tr>
+              <td>CBAM-2025-042</td>
+              <td>2025-12-10</td>
+              <td>铝合金板材</td>
+              <td>876.42</td>
+              <td><span class="status-badge status-success">已审核</span></td>
+              <td>
+                <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">查看</button>
+              </td>
+            </tr>
+            <tr>
+              <td>CBAM-2025-031</td>
+              <td>2025-11-05</td>
+              <td>硅酸盐水泥</td>
+              <td>2,105.38</td>
+              <td><span class="status-badge status-warning">待审核</span></td>
+              <td>
+                <button class="btn btn-outline" style="padding: 6px 12px; font-size: 12px;">查看</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <h3>🌿 Carbon AI</h3>
+        <p>智能碳管理平台，助力企业应对全球碳边境调节机制</p>
+        <div class="footer-links">
+          <a href="#" class="footer-link">关于我们</a>
+          <a href="#" class="footer-link">隐私政策</a>
+          <a href="#" class="footer-link">使用条款</a>
+          <a href="#" class="footer-link">联系我们</a>
+          <a href="#" class="footer-link">帮助中心</a>
+        </div>
+        <p class="footer-copyright">© 2026 Carbon AI. 保留所有权利。</p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // 表单验证和提交逻辑
+    document.addEventListener('DOMContentLoaded', function() {
+      // 计算总排放量
+      const directInput = document.getElementById('direct-emissions');
+      const indirectInput = document.getElementById('indirect-emissions');
+      const totalInput = document.getElementById('total-emissions');
+
+      function calculateTotal() {
+        const direct = parseFloat(directInput.value) || 0;
+        const indirect = parseFloat(indirectInput.value) || 0;
+        totalInput.value = (direct + indirect).toFixed(2);
+      }
+
+      if (directInput && indirectInput && totalInput) {
+        directInput.addEventListener('input', calculateTotal);
+        indirectInput.addEventListener('input', calculateTotal);
+      }
+
+      // 保存草稿功能
+      const saveDraftBtn = document.querySelector('.btn-outline');
+      if (saveDraftBtn) {
+        saveDraftBtn.addEventListener('click', function() {
+          alert('草稿已保存');
+        });
+      }
+
+      // 提交申报功能
+      const submitBtn = document.querySelector('.btn-primary');
+      if (submitBtn) {
+        submitBtn.addEventListener('click', function() {
+          // 这里可以添加表单验证逻辑
+          alert('申报已提交，我们将尽快审核');
+        });
+      }
+
+      // 步骤导航
+      const steps = document.querySelectorAll('.step');
+      steps.forEach((step, index) => {
+        step.addEventListener('click', function() {
+          if (index > 0) {
+            // 这里可以添加步骤验证逻辑
+            alert('请先完成上一步骤');
+          }
+        });
+      });
+
+      // OCR识别功能
+      const ocrFileInput = document.getElementById('ocr-file');
+      const ocrScanBtn = document.getElementById('ocr-scan-btn');
+      const ocrClearBtn = document.getElementById('ocr-clear-btn');
+      const ocrFillBtn = document.getElementById('ocr-fill-btn');
+      const ocrResult = document.getElementById('ocr-result');
+      const ocrResultContent = document.getElementById('ocr-result-content');
+      const ocrLoading = document.getElementById('ocr-loading');
+      const ocrProgress = document.getElementById('ocr-progress');
+
+      if (ocrScanBtn) {
+        ocrScanBtn.addEventListener('click', function() {
+          const file = ocrFileInput.files[0];
+          if (!file) {
+            alert('请先上传文件');
+            return;
+          }
+
+          // 显示加载状态
+          ocrLoading.style.display = 'block';
+          ocrResult.style.display = 'none';
+
+          // 模拟OCR识别过程
+          let progress = 0;
+          const interval = setInterval(() => {
+            progress += 5;
+            ocrProgress.style.width = progress + '%';
+            
+            if (progress >= 100) {
+              clearInterval(interval);
+              setTimeout(() => {
+                ocrLoading.style.display = 'none';
+                showOcrResult();
+              }, 500);
+            }
+          }, 100);
+        });
+      }
+
+      if (ocrClearBtn) {
+        ocrClearBtn.addEventListener('click', function() {
+          ocrFileInput.value = '';
+          ocrResult.style.display = 'none';
+          ocrResultContent.innerHTML = '';
+        });
+      }
+
+      if (ocrFillBtn) {
+        ocrFillBtn.addEventListener('click', function() {
+          // 填充表单数据
+          document.getElementById('direct-emissions').value = '1250.75';
+          document.getElementById('indirect-emissions').value = '320.25';
+          document.getElementById('total-emissions').value = '1571.00';
+          document.getElementById('emission-intensity').value = '0.85';
+          document.getElementById('verification-method').value = 'third-party';
+          document.getElementById('verification-date').value = '2026-01-15';
+          
+          alert('数据已成功填充到表单');
+        });
+      }
+
+      function showOcrResult() {
+        const resultHTML = `
+          <div style="background: var(--primary-50); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 16px;">
+            <h5 style="font-weight: var(--font-semibold); color: var(--primary-700); margin-bottom: 12px;">识别到的数据</h5>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+              <div style="background: white; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--primary-200);">
+                <div style="font-size: var(--text-sm); color: var(--neutral-500); margin-bottom: 4px;">直接排放量</div>
+                <div style="font-weight: var(--font-semibold); color: var(--primary-700);">1,250.75 tCO₂e</div>
+              </div>
+              <div style="background: white; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--primary-200);">
+                <div style="font-size: var(--text-sm); color: var(--neutral-500); margin-bottom: 4px;">间接排放量</div>
+                <div style="font-weight: var(--font-semibold); color: var(--primary-700);">320.25 tCO₂e</div>
+              </div>
+              <div style="background: white; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--primary-200);">
+                <div style="font-size: var(--text-sm); color: var(--neutral-500); margin-bottom: 4px;">总排放量</div>
+                <div style="font-weight: var(--font-semibold); color: var(--primary-700);">1,571.00 tCO₂e</div>
+              </div>
+              <div style="background: white; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--primary-200);">
+                <div style="font-size: var(--text-sm); color: var(--neutral-500); margin-bottom: 4px;">排放强度</div>
+                <div style="font-weight: var(--font-semibold); color: var(--primary-700);">0.85 tCO₂e/单位</div>
+              </div>
+            </div>
+          </div>
+          <div style="background: var(--tech-50); border-radius: var(--radius-lg); padding: 16px;">
+            <h5 style="font-weight: var(--font-semibold); color: var(--tech-700); margin-bottom: 12px;">识别信息</h5>
+            <p style="color: var(--neutral-600); margin-bottom: 8px;"><strong>文档类型：</strong>第三方核查报告</p>
+            <p style="color: var(--neutral-600); margin-bottom: 8px;"><strong>核查机构：</strong>中国质量认证中心</p>
+            <p style="color: var(--neutral-600); margin-bottom: 8px;"><strong>核查日期：</strong>2026-01-15</p>
+            <p style="color: var(--neutral-600);"><strong>识别准确率：</strong>98.5%</p>
+          </div>
+        `;
+        
+        ocrResultContent.innerHTML = resultHTML;
+        ocrResult.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>

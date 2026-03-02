@@ -1,0 +1,260 @@
+<view class="container">
+  <view class="header">
+    <view class="header-top">
+      <view class="points-badge">
+        <text>⭐</text>
+        <text class="points-value">{{points}}</text>
+      </view>
+    </view>
+    <view class="whale">🌊</view>
+    <view class="header-title">碳普惠</view>
+    <view class="header-subtitle">问政策 · 赚积分 · 兑换好礼</view>
+  </view>
+
+  <view wx:if="{{!showQuiz}}">
+    <view class="section-card nav-section">
+      <view class="section-title">
+        <text>🧭</text>
+        <text>功能导航</text>
+      </view>
+      <view class="nav-grid">
+        <view class="nav-item" bindtap="navigateTo" data-url="/pages/checkin/checkin">
+          <text class="nav-icon">🚶</text>
+          <text class="nav-text">绿色出行</text>
+        </view>
+        <view class="nav-item" bindtap="navigateTo" data-url="/pages/plate/plate">
+          <text class="nav-icon">🍽️</text>
+          <text class="nav-text">光盘行动</text>
+        </view>
+        <view class="nav-item" bindtap="navigateTo" data-url="/pages/forum/forum">
+          <text class="nav-icon">🌱</text>
+          <text class="nav-text">绿色贴吧</text>
+        </view>
+        <view class="nav-item" bindtap="navigateTo" data-url="/pages/honor/honor">
+          <text class="nav-icon">🏆</text>
+          <text class="nav-text">荣誉墙</text>
+        </view>
+        <view class="nav-item" bindtap="navigateTo" data-url="/pages/profile/profile">
+          <text class="nav-icon">👤</text>
+          <text class="nav-text">个人中心</text>
+        </view>
+        <view class="nav-item nav-disabled">
+          <text class="nav-icon">🎁</text>
+          <text class="nav-text">积分商城</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title">
+        <text>📚</text>
+        <text>每日答题得积分</text>
+      </view>
+      <view class="stats-row">
+        <view class="stat-box">
+          <view class="stat-value">{{quizStatus}}</view>
+          <view class="stat-label">今日状态</view>
+        </view>
+        <view class="stat-box">
+          <view class="stat-value">{{consecutiveDays}}</view>
+          <view class="stat-label">连续天数</view>
+        </view>
+        <view class="stat-box">
+          <view class="stat-value">{{totalCorrect}}</view>
+          <view class="stat-label">累计答对</view>
+        </view>
+      </view>
+      <view class="quiz-actions">
+        <button class="action-btn primary-btn" bindtap="startQuiz">
+          <text class="btn-icon">🎯</text>
+          <text>{{quizBtnText}}</text>
+        </button>
+        <button class="action-btn btn-secondary" bindtap="showHistory">
+          <text class="btn-icon">📋</text>
+          <text>答题记录</text>
+        </button>
+        <button class="action-btn btn-secondary" bindtap="showRules">
+          <text class="btn-icon">📖</text>
+          <text>规则说明</text>
+        </button>
+      </view>
+    </view>
+
+    <view class="section-card">
+      <view class="section-title">
+        <text>🏆</text>
+        <text>本周排行榜</text>
+      </view>
+      <view class="leaderboard">
+        <view class="leaderboard-item {{item.rankClass}}" wx:for="{{leaderboard}}" wx:key="name">
+          <view class="leaderboard-rank">{{item.rank}}</view>
+          <view class="leaderboard-name">{{item.name}}</view>
+          <view class="leaderboard-score">{{item.score}}分</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showQuiz && !showResult}}" class="quiz-container">
+    <view class="section-card quiz-card">
+      <view class="quiz-header">
+        <text class="quiz-number">第{{currentIndex + 1}}/{{questions.length}}题</text>
+        <text class="quiz-points">已获 {{earnedPoints}} 分</text>
+      </view>
+      <view class="timer-bar">
+        <view class="timer-progress" style="width: {{timerPercent}}%;" class="{{timerClass}}"></view>
+      </view>
+      <view class="quiz-question">{{currentQuestion.question}}</view>
+      <view class="quiz-options">
+        <view 
+          class="quiz-option {{option.selected ? 'selected' : ''}} {{option.correct ? 'correct' : ''}} {{option.wrong ? 'wrong' : ''}}"
+          wx:for="{{currentQuestion.options}}" 
+          wx:for-item="option"
+          wx:key="*this"
+          bindtap="selectOption"
+          data-index="{{index}}"
+        >
+          <view class="option-circle">{{['A', 'B', 'C', 'D'][index]}}</view>
+          <text class="option-text">{{option.text}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{showResult}}" class="result-container">
+    <view class="section-card result-card">
+      <view class="result-icon">{{resultIcon}}</view>
+      <view class="result-score">{{correctCount}}/{{questions.length}}</view>
+      <view class="result-text">{{resultText}}</view>
+      <view wx:if="{{resultExtra}}" class="result-extra">{{resultExtra}}</view>
+    </view>
+    <view class="btn-group">
+      <button class="action-btn btn-secondary" bindtap="showExplanation">查看解析</button>
+      <button class="action-btn btn-secondary" bindtap="practiceQuiz">再学一次</button>
+      <button class="action-btn" bindtap="backToMain">返回</button>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{showRulesModal}}" class="modal-overlay" bindtap="closeRules">
+  <view class="modal rules-modal" catchtap="empty">
+    <view class="modal-header">
+      <text>📖 答题规则</text>
+    </view>
+    <scroll-view class="rules-content" scroll-y>
+      <view class="rules-section">
+        <view class="rules-title">🎯 基础规则</view>
+        <view class="rules-list">
+          <text>• 每天可参与1次正式答题</text>
+          <text>• 每次5道题，每题限时30秒</text>
+          <text>• 答对1题得1积分</text>
+          <text>• 5题全对额外+2积分</text>
+        </view>
+      </view>
+      <view class="rules-section">
+        <view class="rules-title">🎁 连续奖励</view>
+        <view class="rules-list">
+          <text>• 连续7天答题 +10积分</text>
+          <text>• 连续30天答题 +50积分</text>
+        </view>
+      </view>
+      <view class="rules-section">
+        <view class="rules-title">💡 温馨提示</view>
+        <view class="rules-list">
+          <text>• 可以随时进行练习，不计入正式答题</text>
+          <text>• 答题后可以查看详细解析</text>
+          <text>• 超时未答自动跳过</text>
+        </view>
+      </view>
+    </scroll-view>
+    <button class="action-btn" bindtap="closeRules">我知道了</button>
+  </view>
+</view>
+
+<view wx:if="{{showHistoryModal}}" class="modal-overlay" bindtap="closeHistory">
+  <view class="modal history-modal" catchtap="empty">
+    <view class="modal-header">
+      <text>📋 答题记录</text>
+    </view>
+    <scroll-view class="history-list" scroll-y>
+      <view wx:if="{{historyList.length === 0}}" class="empty-state">
+        <text class="empty-icon">📝</text>
+        <text class="empty-text">暂无答题记录</text>
+      </view>
+      <view class="history-item" wx:for="{{historyList}}" wx:key="date">
+        <view class="history-info">
+          <text class="history-icon">📝</text>
+          <view>
+            <text class="history-date">{{item.date}}</text>
+            <text class="history-detail">答对 {{item.correctCount}}/{{item.totalQuestions}} 题</text>
+          </view>
+        </view>
+        <text class="history-points">+{{item.pointsEarned}}</text>
+      </view>
+    </scroll-view>
+    <button class="action-btn btn-secondary" bindtap="closeHistory">返回</button>
+  </view>
+</view>
+
+<view wx:if="{{showExplanationModal}}" class="modal-overlay" bindtap="closeExplanation">
+  <view class="modal explanation-modal" catchtap="empty">
+    <view class="modal-header">
+      <text>📖 答案解析</text>
+    </view>
+    <scroll-view class="explanation-list" scroll-y>
+      <view class="explanation-item {{item.isCorrect ? '' : 'wrong'}}" wx:for="{{answers}}" wx:key="index">
+        <view class="explanation-question">{{index + 1}}. {{item.question}}</view>
+        <view class="explanation-answer">正确答案: {{item.correctAnswer}} {{item.isCorrect ? '✓' : '(你选了' + (item.userAnswer || '超时') + ')'}}</view>
+        <view class="explanation-text">{{item.explanation}}</view>
+      </view>
+    </scroll-view>
+    <button class="action-btn" bindtap="closeExplanation">关闭</button>
+  </view>
+</view>
+
+<view class="ai-ball" bindtap="toggleAIChat">
+  <view class="ai-ball-inner">
+    <text class="ai-ball-icon">🌱</text>
+    <text class="ai-ball-label">AI助手</text>
+  </view>
+</view>
+
+<view wx:if="{{showAIChat}}" class="ai-chat-overlay">
+  <view class="ai-chat-panel" catchtap="empty">
+    <view class="ai-chat-header">
+      <view class="ai-chat-title">
+        <text>💚</text>
+        <text>碳普惠助手</text>
+      </view>
+      <text class="ai-chat-close" bindtap="toggleAIChat">×</text>
+    </view>
+    <scroll-view class="ai-chat-box" scroll-y scroll-top="{{chatScrollTop}}" scroll-into-view="msg-{{aiMessages.length - 1}}">
+      <view wx:for="{{aiMessages}}" wx:key="index" id="msg-{{index}}">
+        <view wx:if="{{item.type === 'ai'}}" class="ai-msg">
+          <view class="ai-msg-avatar">💚</view>
+          <view class="ai-msg-content">{{item.text}}</view>
+        </view>
+        <view wx:else class="user-msg">
+          <view class="user-msg-content">{{item.text}}</view>
+        </view>
+      </view>
+      <view wx:if="{{aiTyping}}" class="ai-msg">
+        <view class="ai-msg-avatar">💚</view>
+        <view class="ai-msg-content typing">
+          <text class="typing-dot">.</text>
+          <text class="typing-dot">.</text>
+          <text class="typing-dot">.</text>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="ai-chat-input">
+      <input class="ai-input" placeholder="输入你的问题..." value="{{aiInput}}" bindinput="onAIInput" bindconfirm="sendAIMsg" confirm-type="send"/>
+      <view class="ai-send-btn" bindtap="sendAIMsg">➤</view>
+    </view>
+    <view class="ai-quick-questions">
+      <view class="ai-quick-item" bindtap="sendQuickQuestion" data-question="坐公交积几分？">坐公交积几分？</view>
+      <view class="ai-quick-item" bindtap="sendQuickQuestion" data-question="怎么获取碳积分？">怎么获取碳积分？</view>
+      <view class="ai-quick-item" bindtap="sendQuickQuestion" data-question="光盘行动怎么打卡？">光盘行动怎么打卡？</view>
+    </view>
+  </view>
+</view>

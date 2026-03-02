@@ -1,0 +1,72 @@
+<view class="container">
+  <view class="page-header">
+    <button class="back-btn" bindtap="goHome">← 返回首页</button>
+    <view class="page-title">🍽️ 光盘行动</view>
+  </view>
+
+  <view class="section-card">
+    <view class="section-title">
+      <text>🍽️</text>
+      <text>光盘行动打卡</text>
+    </view>
+    <view class="stats-row">
+      <view class="stat-box">
+        <view class="stat-value">{{todayCount}}/2</view>
+        <view class="stat-label">今日打卡</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-value">{{streak}}</view>
+        <view class="stat-label">连续打卡</view>
+        <view wx:if="{{streak >= 7}}" class="streak-badge">🔥 坚持中</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-value">2</view>
+        <view class="stat-label">每日上限</view>
+      </view>
+    </view>
+
+    <view class="photo-section">
+      <view class="photo-box" bindtap="chooseBeforePhoto">
+        <image wx:if="{{beforePhoto}}" class="photo-preview" src="{{beforePhoto}}" mode="aspectFill"></image>
+        <view wx:else class="photo-placeholder">
+          <text class="photo-icon">📷</text>
+          <text class="photo-label">饭前照片</text>
+        </view>
+      </view>
+      <view class="photo-box" bindtap="chooseAfterPhoto">
+        <image wx:if="{{afterPhoto}}" class="photo-preview" src="{{afterPhoto}}" mode="aspectFill"></image>
+        <view wx:else class="photo-placeholder">
+          <text class="photo-icon">📷</text>
+          <text class="photo-label">饭后照片</text>
+        </view>
+      </view>
+    </view>
+
+    <button class="action-btn submit-btn" bindtap="submitCheckin" disabled="{{!canSubmit}}">
+      提交打卡 +2分
+    </button>
+
+    <view class="rule-tip">
+      💡 每天可打卡2次，连续7天+5分，30天+30分，365天+500分
+    </view>
+  </view>
+
+  <view class="section-card">
+    <view class="section-title">
+      <text>📋</text>
+      <text>打卡记录</text>
+    </view>
+    <view class="record-list">
+      <view wx:if="{{recordList.length === 0}}" class="empty-state">
+        <text class="empty-icon">🍽️</text>
+        <text class="empty-text">暂无打卡记录</text>
+      </view>
+      <block wx:else>
+        <view class="record-item" wx:for="{{recordList}}" wx:key="date">
+          <view class="record-date">{{item.date}}</view>
+          <view class="record-count">打卡 {{item.count}} 次</view>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

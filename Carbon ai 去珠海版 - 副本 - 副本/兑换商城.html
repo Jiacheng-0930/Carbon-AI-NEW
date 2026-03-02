@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>兑换商城 - 碳普惠</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", sans-serif
+    }
+
+    body {
+      background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+      min-height: 100vh;
+      padding: 20px;
+      color: #2e7d32
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+      color: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3)
+    }
+
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 10px
+    }
+
+    .header p {
+      font-size: 16px;
+      opacity: 0.9
+    }
+
+    .points-display {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1)
+    }
+
+    .points-number {
+      font-size: 48px;
+      font-weight: bold;
+      color: #4caf50;
+      margin-bottom: 5px
+    }
+
+    .points-label {
+      font-size: 16px;
+      color: #666
+    }
+
+    .products-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      max-width: 900px;
+      margin: 0 auto
+    }
+
+    .product-card {
+      width: 350px;
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(76, 175, 80, 0.2);
+      transition: all 0.3s ease;
+      cursor: pointer
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(76, 175, 80, 0.3)
+    }
+
+    .product-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #81c784 0%, #66bb6a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px
+    }
+
+    .product-info {
+      padding: 25px
+    }
+
+    .product-name {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2e7d32;
+      margin-bottom: 10px
+    }
+
+    .product-description {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 15px
+    }
+
+    .product-points {
+      font-size: 28px;
+      font-weight: bold;
+      color: #f57c00;
+      margin-bottom: 15px
+    }
+
+    .exchange-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease
+    }
+
+    .exchange-btn:hover {
+      background: linear-gradient(135deg, #66bb6a 0%, #4caf50 100%);
+      transform: scale(1.02)
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #66bb6a 0%, #4caf50 100%);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+      margin-top: 30px
+    }
+
+    .back-btn:hover {
+      background: linear-gradient(135deg, #81c784 0%, #66bb6a 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(76, 175, 80, 0.4)
+    }
+
+    .leaf-decoration {
+      position: fixed;
+      font-size: 40px;
+      opacity: 0.1;
+      pointer-events: none
+    }
+
+    .leaf-1 {
+      top: 15%;
+      left: 5%
+    }
+
+    .leaf-2 {
+      top: 25%;
+      right: 8%
+    }
+
+    .leaf-3 {
+      bottom: 20%;
+      left: 10%
+    }
+
+    .leaf-4 {
+      bottom: 30%;
+      right: 5%
+    }
+  </style>
+</head>
+
+<body>
+  <div class="leaf-decoration leaf-1">🌿</div>
+  <div class="leaf-decoration leaf-2">🍃</div>
+  <div class="leaf-decoration leaf-3">🌱</div>
+  <div class="leaf-decoration leaf-4">🌿</div>
+
+  <div class="header">
+    <h1>🛒 兑换商城</h1>
+    <p>用您的低碳积分兑换精美礼品</p>
+  </div>
+
+  <div class="points-display">
+    <div class="points-number">1,250</div>
+    <div class="points-label">当前可用积分</div>
+  </div>
+
+  <div class="products-container">
+    <div class="product-card">
+      <div class="product-image">🎁</div>
+      <div class="product-info">
+        <div class="product-name">产品一</div>
+        <div class="product-description">精美环保礼品，包含环保袋、竹制餐具等低碳生活用品，助力绿色生活。</div>
+        <div class="product-points">200 积分</div>
+        <button class="exchange-btn" onclick="exchangeProduct('产品一', 200)">立即兑换</button>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <div class="product-image">🎊</div>
+      <div class="product-info">
+        <div class="product-name">产品二</div>
+        <div class="product-description">高级环保礼品套装，包含太阳能充电器、可降解日用品等，科技与环保结合。</div>
+        <div class="product-points">500 积分</div>
+        <button class="exchange-btn" onclick="exchangeProduct('产品二', 500)">立即兑换</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align: center">
+    <a href="index.html" class="back-btn">← 返回碳普惠</a>
+  </div>
+
+  <script>
+    function exchangeProduct(productName, points) {
+      const currentPoints = 1250;
+
+      if (currentPoints >= points) {
+        const confirmExchange = confirm(`确定要兑换「${productName}」吗？\n需要消耗 ${points} 积分`);
+
+        if (confirmExchange) {
+          alert(`🎉 恭喜您成功兑换「${productName}」！\n消耗积分：${points}\n剩余积分：${currentPoints - points}`);
+        }
+      } else {
+        alert(`⚠️ 积分不足！\n需要 ${points} 积分\n当前积分：${currentPoints}\n请完成更多低碳任务获取积分`);
+      }
+    }
+  </script>
+</body>
+
+</html>

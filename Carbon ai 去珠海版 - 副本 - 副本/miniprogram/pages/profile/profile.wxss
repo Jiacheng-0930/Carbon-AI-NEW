@@ -1,0 +1,195 @@
+.page-header {
+  background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 32rpx rgba(74, 222, 128, 0.2);
+}
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  padding: 12rpx 24rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  margin-bottom: 16rpx;
+}
+
+.page-title {
+  color: white;
+  font-size: 36rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.profile-header {
+  background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+  border-radius: 32rpx;
+  padding: 48rpx;
+  margin: 20rpx 0;
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  box-shadow: 0 16rpx 48rpx rgba(74, 222, 128, 0.3);
+}
+
+.profile-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 60rpx;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 12rpx;
+}
+
+.profile-points {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 12rpx 24rpx;
+  border-radius: 40rpx;
+  width: fit-content;
+}
+
+.points-icon {
+  font-size: 28rpx;
+}
+
+.points-text {
+  font-size: 26rpx;
+  color: white;
+  font-weight: 600;
+}
+
+.login-btn {
+  padding: 20rpx 40rpx;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  border-radius: 40rpx;
+  color: white;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24rpx;
+}
+
+.stat-card {
+  background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  text-align: center;
+  border: 2rpx solid #dcfce7;
+}
+
+.stat-card-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.stat-card-value {
+  font-size: 48rpx;
+  font-weight: 800;
+  color: #065f46;
+  margin-bottom: 8rpx;
+}
+
+.stat-card-label {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.points-history {
+  max-height: 600rpx;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 0;
+  border-bottom: 2rpx solid #f1f5f9;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.history-reason {
+  font-size: 28rpx;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.history-date {
+  font-size: 22rpx;
+  color: #94a3b8;
+}
+
+.history-points {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+
+.history-points.positive {
+  color: #4ade80;
+}
+
+.history-points.negative {
+  color: #ef4444;
+}
+
+.settings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.settings-item {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 32rpx 24rpx;
+  background: #f8fafc;
+  border-radius: 16rpx;
+}
+
+.settings-icon {
+  font-size: 40rpx;
+}
+
+.settings-text {
+  flex: 1;
+  font-size: 30rpx;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.settings-arrow {
+  font-size: 28rpx;
+  color: #94a3b8;
+}

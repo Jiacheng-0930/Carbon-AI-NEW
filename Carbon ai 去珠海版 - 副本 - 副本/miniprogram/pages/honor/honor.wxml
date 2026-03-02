@@ -1,0 +1,58 @@
+<view class="container">
+  <view class="page-header">
+    <button class="back-btn" bindtap="goHome">← 返回首页</button>
+    <view class="page-title">🏆 荣誉墙</view>
+  </view>
+
+  <view class="section-card">
+    <view class="section-title">
+      <text>🏆</text>
+      <text>我的荣誉</text>
+    </view>
+
+    <view class="honor-stats">
+      <view class="honor-stat-item">
+        <text class="honor-stat-value">{{honors.length}}</text>
+        <text class="honor-stat-label">已获得勋章</text>
+      </view>
+      <view class="honor-stat-item">
+        <text class="honor-stat-value">{{totalPoints}}</text>
+        <text class="honor-stat-label">累计积分</text>
+      </view>
+    </view>
+
+    <view class="honor-grid">
+      <view wx:if="{{honors.length === 0}}" class="empty-state">
+        <text class="empty-icon">🎖️</text>
+        <text class="empty-text">完成任务可获得勋章，继续加油！</text>
+      </view>
+      <block wx:else>
+        <view class="honor-item {{item.unlocked ? '' : 'locked'}}" wx:for="{{honors}}" wx:key="id">
+          <view class="honor-icon">{{item.icon}}</view>
+          <view class="honor-name">{{item.name}}</view>
+          <view class="honor-desc">{{item.desc}}</view>
+          <view wx:if="{{item.unlocked && item.date}}" class="honor-date">{{item.date}}</view>
+          <view wx:if="{{!item.unlocked}}" class="lock-icon">🔒</view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="section-card">
+    <view class="section-title">
+      <text>📋</text>
+      <text>勋章列表</text>
+    </view>
+    <view class="honor-list">
+      <view class="honor-list-item {{item.unlocked ? '' : 'locked'}}" wx:for="{{allHonors}}" wx:key="id">
+        <view class="honor-list-icon">{{item.icon}}</view>
+        <view class="honor-list-info">
+          <view class="honor-list-name">{{item.name}}</view>
+          <view class="honor-list-desc">{{item.requirement}}</view>
+        </view>
+        <view wx:if="{{item.unlocked}}" class="honor-list-check">✓</view>
+        <view wx:else class="honor-list-lock">🔒</view>
+      </view>
+    </view>
+  </view>
+</view>

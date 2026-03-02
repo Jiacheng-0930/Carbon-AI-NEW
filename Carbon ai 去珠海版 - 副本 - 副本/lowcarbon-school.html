@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>低碳学堂 - Carbon AI</title>
+  <script src="js/userData.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Arial', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 50%, #a5d6a7 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: white;
+      color: #2e7d32;
+      padding: 10px 20px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .header h1 {
+      font-size: 42px;
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 18px;
+      color: #558b2f;
+    }
+
+    .points-display {
+      background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+      color: white;
+      padding: 20px 40px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 30px rgba(76, 175, 80, 0.3);
+    }
+
+    .points-display .points-value {
+      font-size: 48px;
+      font-weight: bold;
+    }
+
+    .points-display .points-label {
+      font-size: 16px;
+      opacity: 0.9;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+      margin-bottom: 30px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 30px rgba(46, 125, 50, 0.15);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(46, 125, 50, 0.25);
+    }
+
+    .card-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .card-title {
+      font-size: 24px;
+      color: #2e7d32;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .card-status {
+      margin-top: 15px;
+      padding: 10px 15px;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .card-status.completed {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .card-status.pending {
+      background: #fff3e0;
+      color: #e65100;
+    }
+
+    .card-badge {
+      display: inline-block;
+      background: #ff5722;
+      color: white;
+      padding: 5px 12px;
+      border-radius: 15px;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .full-width-card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 30px rgba(46, 125, 50, 0.15);
+      margin-bottom: 25px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      color: #2e7d32;
+      font-weight: bold;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .leaderboard {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .leaderboard-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px;
+      background: #f9fbe7;
+      border-radius: 12px;
+    }
+
+    .rank {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+    }
+
+    .rank-1 { background: linear-gradient(135deg, #ffd700, #ffb300); }
+    .rank-2 { background: linear-gradient(135deg, #bdbdbd, #9e9e9e); }
+    .rank-3 { background: linear-gradient(135deg, #ffab91, #ff8a65); }
+    .rank-other { background: #81c784; }
+
+    .user-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4caf50, #2e7d32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+    }
+
+    .user-info {
+      flex: 1;
+    }
+
+    .user-name {
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .user-stats {
+      font-size: 12px;
+      color: #666;
+    }
+
+    .user-points {
+      font-size: 20px;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px;
+      background: #f9fbe7;
+      border-radius: 10px;
+    }
+
+    .history-date {
+      font-size: 14px;
+      color: #666;
+    }
+
+    .history-result {
+      font-size: 16px;
+      font-weight: bold;
+      color: #2e7d32;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: #999;
+    }
+
+    .empty-state-icon {
+      font-size: 64px;
+      margin-bottom: 15px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: white;
+      color: #666;
+    }
+
+    .nav-tab:hover {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    .nav-tab.active {
+      background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+      color: white;
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 32px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-btn">← 返回碳普惠</a>
+
+    <div class="header">
+      <h1>🌱 低碳学堂</h1>
+      <p>学习低碳知识，践行绿色生活</p>
+      <div class="points-display">
+        <div class="points-value" id="totalPoints">0</div>
+        <div class="points-label">我的积分</div>
+      </div>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="daily">每日答题</button>
+      <button class="nav-tab" data-tab="checkin">出行打卡</button>
+      <button class="nav-tab" data-tab="plate">光盘行动</button>
+      <button class="nav-tab" data-tab="honor">荣誉徽章</button>
+    </div>
+
+    <div id="daily-tab" class="tab-content active">
+      <div class="cards-grid">
+        <a href="quiz.html" class="card" id="dailyQuizCard">
+          <div class="card-icon">📝</div>
+          <div class="card-title">今日答题</div>
+          <div class="card-desc">每日5道低碳知识题，答对得积分</div>
+          <div class="card-status pending" id="dailyQuizStatus">
+            今日未答题 · 最高可获7积分
+          </div>
+        </a>
+
+        <div class="card" id="leaderboardCard">
+          <div class="card-icon">🏆</div>
+          <div class="card-title">答题排行榜</div>
+          <div class="card-desc">查看本周答题积分排名</div>
+          <div class="card-status">
+            <span id="myRank">查看排名</span>
+          </div>
+        </div>
+
+        <div class="card" id="historyCard">
+          <div class="card-icon">📊</div>
+          <div class="card-title">答题记录</div>
+          <div class="card-desc">查看我的历史答题记录</div>
+          <div class="card-status">
+            <span id="totalAnswered">已答 0 题</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="full-width-card">
+        <div class="section-title">
+          <span>📈</span>
+          <span>本周排行榜</span>
+        </div>
+        <div class="leaderboard" id="leaderboardList">
+          <div class="leaderboard-item">
+            <div class="rank rank-1">1</div>
+            <div class="user-avatar">👤</div>
+            <div class="user-info">
+              <div class="user-name">环保达人小王</div>
+              <div class="user-stats">连续30天 · 正确率95%</div>
+            </div>
+            <div class="user-points">256分</div>
+          </div>
+          <div class="leaderboard-item">
+            <div class="rank rank-2">2</div>
+            <div class="user-avatar">👤</div>
+            <div class="user-info">
+              <div class="user-name">低碳生活家</div>
+              <div class="user-stats">连续15天 · 正确率88%</div>
+            </div>
+            <div class="user-points">198分</div>
+          </div>
+          <div class="leaderboard-item">
+            <div class="rank rank-3">3</div>
+            <div class="user-avatar">👤</div>
+            <div class="user-info">
+              <div class="user-name">绿色出行者</div>
+              <div class="user-stats">连续10天 · 正确率92%</div>
+            </div>
+            <div class="user-points">175分</div>
+          </div>
+          <div class="leaderboard-item">
+            <div class="rank rank-other">4</div>
+            <div class="user-avatar">👤</div>
+            <div class="user-info">
+              <div class="user-name">碳中和小能手</div>
+              <div class="user-stats">连续7天 · 正确率85%</div>
+            </div>
+            <div class="user-points">142分</div>
+          </div>
+          <div class="leaderboard-item">
+            <div class="rank rank-other">5</div>
+            <div class="user-avatar">👤</div>
+            <div class="user-info">
+              <div class="user-name">地球守护者</div>
+              <div class="user-stats">连续5天 · 正确率90%</div>
+            </div>
+            <div class="user-points">120分</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="full-width-card">
+        <div class="section-title">
+          <span>📋</span>
+          <span>答题记录</span>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="empty-state">
+            <div class="empty-state-icon">📝</div>
+            <p>还没有答题记录，快去答题吧！</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="checkin-tab" class="tab-content">
+      <div class="cards-grid">
+        <a href="walk-checkin.html" class="card">
+          <div class="card-icon">🚶</div>
+          <div class="card-title">步行打卡</div>
+          <div class="card-desc">记录步行距离，2分/公里，每日上限10分</div>
+          <div class="card-status pending" id="walkStatus">
+            今日已获 0 积分
+          </div>
+        </a>
+
+        <a href="bike-checkin.html" class="card">
+          <div class="card-icon">🚴</div>
+          <div class="card-title">骑行打卡</div>
+          <div class="card-desc">记录骑行距离，1分/公里，每日上限15分</div>
+          <div class="card-status pending" id="bikeStatus">
+            今日已获 0 积分
+          </div>
+        </a>
+      </div>
+
+      <div class="full-width-card">
+        <div class="section-title">
+          <span>📊</span>
+          <span>出行统计</span>
+        </div>
+        <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+          <div class="card" style="text-align: center;">
+            <div class="card-icon">👟</div>
+            <div class="card-title" id="walkTotalDistance">0</div>
+            <div class="card-desc">累计步行(公里)</div>
+          </div>
+          <div class="card" style="text-align: center;">
+            <div class="card-icon">🚲</div>
+            <div class="card-title" id="bikeTotalDistance">0</div>
+            <div class="card-desc">累计骑行(公里)</div>
+          </div>
+          <div class="card" style="text-align: center;">
+            <div class="card-icon">🌍</div>
+            <div class="card-title" id="carbonReduction">0</div>
+            <div class="card-desc">减碳量(kg CO₂)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="plate-tab" class="tab-content">
+      <div class="cards-grid">
+        <a href="plate-checkin.html" class="card">
+          <div class="card-icon">🍽️</div>
+          <div class="card-title">光盘打卡</div>
+          <div class="card-desc">饭前饭后拍照，每次打卡得2积分</div>
+          <div class="card-status pending" id="plateStatus">
+            今日已打卡 0/2 次
+          </div>
+        </a>
+
+        <div class="card">
+          <div class="card-icon">🔥</div>
+          <div class="card-title">连续打卡</div>
+          <div class="card-desc">坚持打卡获得额外奖励</div>
+          <div class="card-status">
+            <span id="plateStreak">已连续 0 天</span>
+          </div>
+          <div class="card-badge" id="plateReward">还差 7 天获周奖励</div>
+        </div>
+      </div>
+
+      <div class="full-width-card">
+        <div class="section-title">
+          <span>🎁</span>
+          <span>全勤奖励</span>
+        </div>
+        <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+          <div class="card" style="text-align: center;">
+            <div class="card-icon">📅</div>
+            <div class="card-title">周满勤</div>
+            <div class="card-desc">+5 积分</div>
+            <div class="card-status" id="weekReward">
+              未获得
+            </div>
+          </div>
+          <div class="card" style="text-align: center;">
+            <div class="card-icon">🗓️</div>
+            <div class="card-title">月满勤</div>
+            <div class="card-desc">+30 积分</div>
+            <div class="card-status" id="monthReward">
+              未获得
+            </div>
+          </div>
+          <div class="card" style="text-align: center;">
+            <div class="card-icon">🏆</div>
+            <div class="card-title">年满勤</div>
+            <div class="card-desc">+500 积分</div>
+            <div class="card-status" id="yearReward">
+              未获得
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="honor-tab" class="tab-content">
+      <div class="full-width-card">
+        <div class="section-title">
+          <span>🏅</span>
+          <span>我的荣誉徽章</span>
+        </div>
+        <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));" id="honorsGrid">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const honorBadges = [
+      { id: 'H001', name: '低碳新星', icon: '⭐', desc: '首次连续打卡7天' },
+      { id: 'H002', name: '绿色行者', icon: '🌟', desc: '累计打卡30天' },
+      { id: 'H003', name: '环保先锋', icon: '💫', desc: '累计打卡100天' },
+      { id: 'H004', name: '百事通', icon: '📚', desc: '累计答对100道题' },
+      { id: 'H005', name: '知识达人', icon: '🎓', desc: '连续30天每日答题全对' },
+      { id: 'H006', name: '碳普惠大使', icon: '👑', desc: '邀请3位好友注册并完成首次打卡' },
+      { id: 'H007', name: '年度卓越贡献者', icon: '🏆', desc: '年度碳减排量排名前100名' },
+      { id: 'H008', name: '零碳公民', icon: '🌍', desc: '年度碳减排量抵消个人碳足迹' }
+    ];
+
+    function loadData() {
+      document.getElementById('totalPoints').textContent = UserData.getPoints();
+      
+      const hasAnsweredToday = UserData.hasAnsweredToday();
+      const todayData = UserData.getTodayAnswerData();
+      
+      if (hasAnsweredToday) {
+        document.getElementById('dailyQuizStatus').textContent = `已完成 · 获得${todayData.pointsEarned || 0}积分`;
+        document.getElementById('dailyQuizStatus').className = 'card-status completed';
+      }
+
+      const consecutive = UserData.getConsecutiveDays();
+      const totalCorrect = UserData.getTotalCorrectAnswers();
+      document.getElementById('totalAnswered').textContent = `已答 ${totalCorrect} 题`;
+
+      const walkPoints = UserData.getTodayWalkPoints();
+      const bikePoints = UserData.getTodayBikePoints();
+      document.getElementById('walkStatus').textContent = `今日已获 ${walkPoints} 积分`;
+      document.getElementById('bikeStatus').textContent = `今日已获 ${bikePoints} 积分`;
+
+      const walkCheckIns = UserData.getWalkCheckIns();
+      const bikeCheckIns = UserData.getBikeCheckIns();
+      let walkDistance = 0, bikeDistance = 0;
+      walkCheckIns.forEach(c => walkDistance += c.distance || 0);
+      bikeCheckIns.forEach(c => bikeDistance += c.distance || 0);
+      
+      document.getElementById('walkTotalDistance').textContent = walkDistance.toFixed(1);
+      document.getElementById('bikeTotalDistance').textContent = bikeDistance.toFixed(1);
+      document.getElementById('carbonReduction').textContent = UserData.getTotalCarbonReduction();
+
+      const plateCheckIns = UserData.getPlateCheckIns();
+      const today = new Date().toDateString();
+      const todayPlateCount = plateCheckIns.filter(c => 
+        new Date(c.date).toDateString() === today
+      ).length;
+      document.getElementById('plateStatus').textContent = `今日已打卡 ${todayPlateCount}/2 次`;
+
+      const plateStreak = UserData.getPlateStreak();
+      document.getElementById('plateStreak').textContent = `已连续 ${plateStreak} 天`;
+      
+      if (plateStreak < 7) {
+        document.getElementById('plateReward').textContent = `还差 ${7 - plateStreak} 天获周奖励`;
+      } else if (plateStreak < 30) {
+        document.getElementById('plateReward').textContent = `还差 ${30 - plateStreak} 天获月奖励`;
+      } else {
+        document.getElementById('plateReward').textContent = '🎉 已获得月奖励';
+      }
+
+      loadHonors();
+      loadHistory();
+    }
+
+    function loadHonors() {
+      const userHonors = UserData.getHonors();
+      const grid = document.getElementById('honorsGrid');
+      
+      grid.innerHTML = honorBadges.map(badge => {
+        const earned = userHonors.find(h => h.id === badge.id);
+        if (earned) {
+          return `
+            <div class="card" style="text-align: center;">
+              <div class="card-icon">${badge.icon}</div>
+              <div class="card-title">${badge.name}</div>
+              <div class="card-desc">${badge.desc}</div>
+              <div class="card-status completed">
+                获得于 ${new Date(earned.date).toLocaleDateString()}
+              </div>
+            </div>
+          `;
+        } else {
+          return `
+            <div class="card" style="text-align: center; opacity: 0.5;">
+              <div class="card-icon">🔒</div>
+              <div class="card-title">${badge.name}</div>
+              <div class="card-desc">${badge.desc}</div>
+              <div class="card-status pending">
+                未获得
+              </div>
+            </div>
+          `;
+        }
+      }).join('');
+    }
+
+    function loadHistory() {
+      const dailyAnswers = UserData.getData('dailyAnswers') || {};
+      const list = document.getElementById('historyList');
+      const dates = Object.keys(dailyAnswers).sort().reverse();
+      
+      if (dates.length === 0) {
+        return;
+      }
+      
+      list.innerHTML = dates.slice(0, 30).map(date => {
+        const data = dailyAnswers[date];
+        return `
+          <div class="history-item">
+            <div>
+              <div class="history-date">${date}</div>
+              <div class="user-stats">${data.isFirst ? '首次答题' : '非首次（无积分）'}</div>
+            </div>
+            <div class="history-result">
+              ${data.correctCount || 0}/${data.totalQuestions || 0} · +${data.pointsEarned || 0}分
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        
+        tab.classList.add('active');
+        const tabId = tab.dataset.tab;
+        document.getElementById(`${tabId}-tab`).classList.add('active');
+      });
+    });
+
+    loadData();
+  </script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<view class="container">
+  <view class="page-header">
+    <button class="back-btn" bindtap="goHome">← 返回首页</button>
+    <view class="page-title">🚶 绿色出行</view>
+  </view>
+
+  <view class="section-card">
+    <view class="section-title">
+      <text>📊</text>
+      <text>今日数据</text>
+    </view>
+    <view class="stats-row">
+      <view class="stat-box">
+        <view class="stat-value">{{totalWalkDistance.toFixed(1)}}</view>
+        <view class="stat-label">步行公里</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-value">{{totalBikeDistance.toFixed(1)}}</view>
+        <view class="stat-label">骑行公里</view>
+      </view>
+      <view class="stat-box">
+        <view class="stat-value">{{totalCarbon.toFixed(0)}}</view>
+        <view class="stat-label">减排克数</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-card">
+    <view class="section-title">
+      <text>🚶</text>
+      <text>步行打卡</text>
+      <view class="title-badge">今日积分: <text class="badge-value">{{walkTodayPoints}}</text></view>
+    </view>
+    <view class="method-cards">
+      <view class="method-card" bindtap="selectWalkImport">
+        <view class="method-icon">📱</view>
+        <view class="method-title">导入步数</view>
+        <view class="method-desc">从微信运动导入步数</view>
+        <view class="method-badge">推荐</view>
+      </view>
+      <view class="method-card" bindtap="startWalkTracking">
+        <view class="method-icon">🎥</view>
+        <view class="method-title">开始运动</view>
+        <view class="method-desc">实时追踪步行记录</view>
+      </view>
+    </view>
+    <view class="rule-tip">💡 规则：满800米按1公里算，+2分/公里，每日上限10分</view>
+  </view>
+
+  <view class="section-card">
+    <view class="section-title">
+      <text>🚴</text>
+      <text>骑行打卡</text>
+      <view class="title-badge">今日积分: <text class="badge-value">{{bikeTodayPoints}}</text></view>
+    </view>
+    <view class="method-cards">
+      <view class="method-card" bindtap="selectBikeImport">
+        <view class="method-icon">📱</view>
+        <view class="method-title">导入数据</view>
+        <view class="method-desc">从哈啰/美团导入骑行记录</view>
+        <view class="method-badge">推荐</view>
+      </view>
+      <view class="method-card" bindtap="startBikeTracking">
+        <view class="method-icon">🎥</view>
+        <view class="method-title">开始骑行</view>
+        <view class="method-desc">实时追踪骑行记录</view>
+      </view>
+    </view>
+    <view class="rule-tip">💡 规则：速度15-35km/h有效，+1分/公里，每日上限15分</view>
+  </view>
+</view>
+
+<view wx:if="{{showWalkImportModal}}" class="modal-overlay" bindtap="closeWalkImportModal">
+  <view class="modal checkin-modal" catchtap="empty">
+    <view class="modal-header">
+      <text>导入步数数据</text>
+    </view>
+    <view class="modal-subtitle">选择要导入的平台</view>
+    <view class="import-options">
+      <view class="import-btn wechat" bindtap="importFromWechat">
+        <text class="import-icon">💚</text>
+        <view class="import-info">
+          <text class="import-name">微信运动</text>
+          <text class="import-desc">同步今日步数</text>
+        </view>
+      </view>
+    </view>
+    <button class="action-btn btn-secondary" bindtap="closeWalkImportModal">取消</button>
+  </view>
+</view>
+
+<view wx:if="{{showBikeImportModal}}" class="modal-overlay" bindtap="closeBikeImportModal">
+  <view class="modal checkin-modal" catchtap="empty">
+    <view class="modal-header">
+      <text>导入骑行数据</text>
+    </view>
+    <view class="modal-subtitle">选择要导入的平台</view>
+    <view class="import-options">
+      <view class="import-btn hello" bindtap="importFromHello">
+        <text class="import-icon">🚲</text>
+        <view class="import-info">
+          <text class="import-name">哈啰骑行</text>
+          <text class="import-desc">导入骑行记录</text>
+        </view>
+      </view>
+      <view class="import-btn meituan" bindtap="importFromMeituan">
+        <text class="import-icon">🛵</text>
+        <view class="import-info">
+          <text class="import-name">美团单车</text>
+          <text class="import-desc">导入骑行记录</text>
+        </view>
+      </view>
+    </view>
+    <button class="action-btn btn-secondary" bindtap="closeBikeImportModal">取消</button>
+  </view>
+</view>
+
+<view wx:if="{{showTrackingModal}}" class="tracking-modal">
+  <view class="tracking-content">
+    <view wx:if="{{!trackingStarted}}" class="face-area">
+      <view class="face-icon">📷</view>
+      <view class="face-text">准备开始运动...</view>
+      <view class="face-loading"></view>
+    </view>
+    <view wx:if="{{trackingStarted}}" class="track-area">
+      <view class="track-stats">
+        <view class="track-stat">
+          <view class="track-stat-value">{{trackDistance.toFixed(2)}}</view>
+          <view class="track-stat-label">公里</view>
+        </view>
+        <view class="track-stat">
+          <view class="track-stat-value">{{trackTime}}</view>
+          <view class="track-stat-label">用时</view>
+        </view>
+        <view class="track-stat">
+          <view class="track-stat-value">{{trackPace}}</view>
+          <view class="track-stat-label">配速</view>
+        </view>
+        <view class="track-stat">
+          <view class="track-stat-value">{{trackPoints}}</view>
+          <view class="track-stat-label">积分</view>
+        </view>
+      </view>
+      <view class="track-map">🗺️ 运动轨迹</view>
+      <view class="track-actions">
+        <button class="track-btn pause" bindtap="toggleTracking">{{isPaused ? '继续' : '暂停'}}</button>
+        <button class="track-btn stop" bindtap="stopTracking">结束</button>
+      </view>
+    </view>
+    <button class="action-btn btn-secondary close-btn" bindtap="closeTrackingModal">关闭</button>
+  </view>
+</view>

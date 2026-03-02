@@ -1,0 +1,13 @@
+{
+  "name": "zhuxiaotan",
+  "version": "1.0.0",
+  "description": "碳普惠助手",
+  "main": "index.js",
+  "keywords": [
+    "carbon",
+    "ai",
+    "assistant"
+  ],
+  "author": "",
+  "license": "MIT"
+}

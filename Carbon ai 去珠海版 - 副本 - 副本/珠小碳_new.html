@@ -1,0 +1,5755 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>碳普惠 · 碳普惠助手</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Harmattan:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <script src="js/userData.js"></script>
+  <script src="js/questions.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Noto Sans SC', 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif
+    }
+
+    :root {
+      --primary-50: #e6f7ff;
+      --primary-100: #bae6fd;
+      --primary-200: #7dd3fc;
+      --primary-300: #38bdf8;
+      --primary-400: #0ea5e9;
+      --primary-500: #0284c7;
+      --primary-600: #0369a1;
+      --primary-700: #075985;
+      --primary-800: #0c4a6e;
+      --primary-900: #082f49;
+
+      --secondary-50: #ecfdf5;
+      --secondary-100: #d1fae5;
+      --secondary-200: #a7f3d0;
+      --secondary-300: #6ee7b7;
+      --secondary-400: #34d399;
+      --secondary-500: #10b981;
+      --secondary-600: #059669;
+      --secondary-700: #047857;
+      --secondary-800: #065f46;
+      --secondary-900: #064e3b;
+
+      --accent-50: #f0fdf4;
+      --accent-100: #dcfce7;
+      --accent-200: #bbf7d0;
+      --accent-300: #86efac;
+      --accent-400: #4ade80;
+      --accent-500: #22c55e;
+      --accent-600: #16a34a;
+      --accent-700: #15803d;
+      --accent-800: #166534;
+      --accent-900: #14532d;
+
+      --neutral-50: #f8fafc;
+      --neutral-100: #f1f5f9;
+      --neutral-200: #e2e8f0;
+      --neutral-300: #cbd5e1;
+      --neutral-400: #94a3b8;
+      --neutral-500: #64748b;
+      --neutral-600: #475569;
+      --neutral-700: #334155;
+      --neutral-800: #1e293b;
+      --neutral-900: #0f172a;
+
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+      --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+      --radius-sm: 0.25rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+      --radius-2xl: 1.5rem;
+      --radius-full: 9999px;
+
+      --font-sans: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-title: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      --font-button: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+      --text-xs: 0.75rem;
+      --text-sm: 0.875rem;
+      --text-base: 1rem;
+      --text-lg: 1.125rem;
+      --text-xl: 1.25rem;
+      --text-2xl: 1.5rem;
+      --text-3xl: 1.875rem;
+      --text-4xl: 2.25rem;
+      --text-5xl: 3rem;
+
+      --leading-tight: 1.25;
+      --leading-normal: 1.5;
+      --leading-relaxed: 1.75;
+
+      --font-light: 300;
+      --font-normal: 400;
+      --font-medium: 500;
+      --font-semibold: 600;
+      --font-bold: 700;
+      --font-extrabold: 800;
+
+      --transition-fast: 0.2s ease;
+      --transition-normal: 0.3s ease;
+      --transition-slow: 0.5s ease;
+
+      --gradient-bg: radial-gradient(circle at top left, #e8f5ec 0%, #f5fbf7 40%, #e0f2fe 75%, #fef3c7 100%);
+      --gradient-card: #ffffff;
+      --gradient-header: linear-gradient(135deg, #0f5132 0%, #146c43 60%, #198754 100%);
+      --gradient-button: linear-gradient(135deg, #11a75c 0%, #1bb269 50%, #31c58b 100%);
+    }
+
+    body {
+      background: var(--gradient-bg);
+      padding: 20px 16px 32px;
+      max-width: 1080px;
+      margin: 0 auto;
+      color: var(--neutral-800);
+      min-height: 100vh;
+      font-family: var(--font-sans);
+      position: relative;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(40px);
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: -1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    body::before {
+      width: 320px;
+      height: 320px;
+      top: -80px;
+      left: -60px;
+      background: radial-gradient(circle at 30% 30%, #bbf7d0 0, transparent 70%);
+    }
+
+    body::after {
+      width: 360px;
+      height: 360px;
+      bottom: -120px;
+      right: -80px;
+      background: radial-gradient(circle at 70% 70%, #bae6fd 0, transparent 70%);
+    }
+
+    .container {
+      padding: 18px 26px 26px;
+      position: relative;
+      z-index: 1;
+      flex: 1;
+    }
+
+    header {
+      text-align: center;
+      padding: 12px 22px 8px;
+      background: transparent;
+      color: var(--neutral-900);
+      position: relative;
+      overflow: visible;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    header .container {
+      padding: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      font-size: 24px;
+      color: #ffffff;
+    }
+
+    .logo-text {
+      font-size: 18px;
+      font-weight: var(--font-bold);
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .user-hint {
+      margin: 0;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .user-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 8px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(10px);
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fff7e6 0%, #ffe4ba 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #f97316;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .user-details h3 {
+      margin: 0 0 2px 0;
+      font-size: 13px;
+      font-weight: var(--font-semibold);
+      color: #ffffff;
+    }
+
+    .user-details p {
+      margin: 0;
+      font-size: 11px;
+      opacity: 0.9;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .header-btn {
+      background: rgba(255, 255, 255, 0.9);
+      color: #166534;
+      border: none;
+      padding: 8px 16px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: var(--font-semibold);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-btn:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes bounce {
+
+      0%,
+      20%,
+      50%,
+      80%,
+      100% {
+        transform: translateY(0);
+      }
+
+      40% {
+        transform: translateY(-10px);
+      }
+
+      60% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .hero-section {
+      position: relative;
+      margin: 6px 0 22px;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 16px 36px rgba(16, 95, 70, 0.25);
+      background: var(--gradient-header);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 24px;
+      border: none;
+      color: #f9fafb;
+      isolation: isolate;
+    }
+
+    .hero-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .hero-main {
+      display: grid;
+      grid-template-columns: 2.4fr 1.3fr;
+      align-items: stretch;
+      gap: 20px;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(255, 255, 255, 0.28) 0, transparent 45%),
+        radial-gradient(circle at 80% 120%, rgba(74, 222, 128, 0.5) 0, transparent 55%);
+      mix-blend-mode: soft-light;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      z-index: 2;
+    }
+
+    .hero-meta {
+      font-size: 13px;
+      color: #d1fae5;
+      margin-bottom: 4px;
+      opacity: 0.9;
+    }
+
+    .hero-title {
+      font-size: 30px;
+      font-weight: var(--font-bold);
+      color: #ffffff;
+      margin-bottom: 4px;
+      line-height: 1.15;
+    }
+
+    .hero-subtitle {
+      font-size: 13px;
+      color: #e2f5ec;
+      margin-bottom: 0;
+      line-height: 1.6;
+    }
+
+    .hero-cta {
+      align-self: center;
+      background: #ffffff;
+      color: #166534;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: var(--font-semibold);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: 0 8px 20px rgba(22, 101, 52, 0.28);
+    }
+
+    .hero-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(22, 101, 52, 0.35);
+    }
+
+    .enterprise-cta {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #78350f;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
+    }
+
+    .enterprise-cta:hover {
+      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.35);
+    }
+
+    .hero-footer-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .hero-summary {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .hero-summary-item {
+      background: rgba(15, 118, 110, 0.16);
+      border-radius: 0.9rem;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #dcfce7;
+    }
+
+    .hero-summary-label {
+      opacity: 0.88;
+    }
+
+    .hero-summary-value {
+      display: block;
+      margin-top: 4px;
+      font-size: 16px;
+      font-weight: var(--font-semibold);
+      color: #ffffff;
+    }
+
+    .hero-image {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .hero-level-badge {
+      background: rgba(15, 118, 110, 0.16);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #e9f7ee;
+    }
+
+    .hero-level-tag {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+    }
+
+    .hero-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #fef9c3 0, #ffe08a 28%, #facc15 52%, #fb923c 80%);
+      box-shadow:
+        0 0 0 5px rgba(255, 255, 255, 0.2),
+        0 14px 32px rgba(0, 0, 0, 0.3);
+      position: relative;
+    }
+
+    .floating-elements {
+      display: none;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      25% {
+        transform: translateY(-15px) rotate(5deg);
+      }
+
+      50% {
+        transform: translateY(-10px) rotate(0deg);
+      }
+
+      75% {
+        transform: translateY(-15px) rotate(-5deg);
+      }
+    }
+
+    .quick-actions {
+      display: none;
+    }
+
+    @keyframes headerGlow {
+
+      0%,
+      100% {
+        transform: scale(1) rotate(0deg);
+      }
+
+      50% {
+        transform: scale(1.1) rotate(5deg);
+      }
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .back-btn {
+      background: transparent;
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: var(--font-medium);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .points-badge {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .login-btn {
+      background: white;
+      color: var(--primary-800);
+      border: none;
+      padding: 8px 20px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: var(--font-semibold);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .login-btn:hover {
+      background: var(--primary-100);
+    }
+
+    .login-btn.logged-in {
+      background: var(--primary-700);
+      color: white;
+    }
+
+    .whale {
+      font-size: 48px;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: var(--font-bold);
+      margin-bottom: 8px;
+      font-family: var(--font-title);
+    }
+
+    header p {
+      font-size: 16px;
+      font-weight: var(--font-medium);
+      opacity: 0.9;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 14px;
+      margin: 18px 0 26px;
+      padding: 0;
+      background: transparent;
+      border-radius: 0;
+      box-shadow: none;
+      border: none;
+    }
+
+    .nav-tab {
+      flex: 1;
+      padding: 14px 20px;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: var(--font-medium);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      color: var(--neutral-600);
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      background-clip: padding-box;
+    }
+
+    .nav-tab:hover:not(.active) {
+      color: var(--neutral-900);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    .nav-tab.active {
+      color: #ffffff;
+      font-weight: var(--font-semibold);
+      box-shadow: 0 18px 38px rgba(34, 197, 94, 0.38);
+      transform: translateY(-3px);
+      background: var(--gradient-button);
+      border-color: transparent;
+    }
+
+    .nav-tab-icon {
+      font-size: 24px;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 0.6;
+        transform: translateX(-50%) scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1.1);
+      }
+    }
+
+    .tab-content {
+      display: none;
+      animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes bounceIn {
+      0% {
+        opacity: 0;
+        transform: scale(0.3);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.05);
+      }
+
+      70% {
+        transform: scale(0.9);
+      }
+
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .chat-box {
+      height: 400px;
+      overflow-y: auto;
+      border-radius: 1.25rem;
+      padding: 16px 18px;
+      background: #f9fafb;
+      margin: 16px 0;
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.08);
+      border: 1px solid #e5e7eb;
+    }
+
+    .msg {
+      margin: 10px 0;
+      padding: 12px 16px;
+      border-radius: 0.9rem;
+      max-width: 85%;
+      line-height: var(--leading-normal);
+      font-size: 13px;
+      transition: all 0.2s ease;
+    }
+
+    .user {
+      background: linear-gradient(135deg, #2563eb 0%, #22c55e 70%);
+      color: #eff6ff;
+      margin-left: auto;
+      border-bottom-right-radius: 0.35rem;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.35);
+    }
+
+    .ai {
+      background: #ffffff;
+      border-bottom-left-radius: 0.35rem;
+      border: 1px solid #e5e7eb;
+    }
+
+    @keyframes msgSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.9);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .typing-indicator {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, var(--secondary-100) 0%, var(--secondary-200) 100%);
+      border-radius: var(--radius-lg);
+      border-bottom-left-radius: var(--radius-sm);
+      max-width: 100px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--primary-500);
+      animation: typingPulse 1.4s infinite ease-in-out both;
+    }
+
+    .typing-dot:nth-child(1) {
+      animation-delay: -0.32s;
+    }
+
+    .typing-dot:nth-child(2) {
+      animation-delay: -0.16s;
+    }
+
+    @keyframes typingPulse {
+
+      0%,
+      80%,
+      100% {
+        transform: scale(0);
+        opacity: 0.5;
+      }
+
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .input-area {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 13px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      font-size: 13px;
+      outline: none;
+      transition: all 0.22s ease;
+      background: #ffffff;
+      color: var(--neutral-800);
+      box-shadow: inset 0 1px 2px rgba(148, 163, 184, 0.25);
+    }
+
+    input:focus {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.8), 0 0 0 6px rgba(34, 197, 94, 0.15);
+    }
+
+    input::placeholder {
+      color: #9ca3af;
+      font-weight: var(--font-normal);
+      letter-spacing: 0.01em;
+    }
+
+    .send-btn {
+      background: var(--gradient-button);
+      color: #073b25;
+      border: none;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(25, 135, 84, 0.55);
+      border: none;
+    }
+
+    .send-btn:hover {
+      transform: translateY(-1px) scale(1.04);
+      box-shadow: 0 18px 40px rgba(25, 135, 84, 0.7);
+    }
+
+    .send-btn:active {
+      transform: translateY(0) scale(0.96);
+    }
+
+    .section-card {
+      background: #ffffff;
+      border-radius: 1.25rem;
+      padding: 20px 18px 18px;
+      margin: 18px 0;
+      box-shadow: 0 10px 28px rgba(15, 118, 110, 0.08);
+      border: 1px solid #e2f1e8;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .section-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 18px;
+      width: 44px;
+      height: 3px;
+      background: linear-gradient(90deg, #0d9488, #22c55e);
+      border-radius: 999px;
+    }
+
+    .section-card:hover {
+      box-shadow:
+        0 18px 40px rgba(15, 118, 110, 0.16),
+        0 0 0 1px rgba(34, 197, 94, 0.06);
+      transform: translateY(-3px);
+      border-color: #b7e4c7;
+    }
+
+    .section-card::after {
+      content: '';
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle at 30% 30%, rgba(34, 197, 94, 0.22) 0, transparent 65%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .section-card:hover::after {
+      opacity: 1;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: var(--font-medium);
+      color: var(--neutral-900);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .section-title span:first-child {
+      font-size: 18px;
+      color: #0f766e;
+    }
+
+    .section-title span:last-child {
+      animation: slideInRight 0.7s ease-out;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      border-radius: 0.95rem;
+      padding: 14px 10px;
+      text-align: center;
+      border: 1px solid transparent;
+      transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+      color: #064e3b;
+    }
+
+    .stat-box:nth-child(1) {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border-color: #bbf7d0;
+    }
+
+    .stat-box:nth-child(2) {
+      background: linear-gradient(135deg, #e0f2fe, #bfdbfe);
+      border-color: #bfdbfe;
+    }
+
+    .stat-box:nth-child(3) {
+      background: linear-gradient(135deg, #fef3c7, #fee2e2);
+      border-color: #fed7aa;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(15, 118, 110, 0.15);
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: var(--font-semibold);
+      color: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .stat-box:hover .stat-value {
+      transform: scale(1.03);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: rgba(15, 23, 42, 0.7);
+      margin-top: 6px;
+      font-weight: var(--font-normal);
+      letter-spacing: 0.03em;
+    }
+
+    /* Tab 布局：仿参考图的左右分栏 */
+    /* 去掉上一次的左右分栏，恢复简洁单列 */
+
+    @keyframes valuePulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.02);
+      }
+    }
+
+    .action-btn {
+      width: 100%;
+      padding: 18px 24px;
+      background: var(--gradient-button);
+      color: white;
+      border: none;
+      border-radius: var(--radius-full);
+      font-size: 16px;
+      font-weight: var(--font-bold);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.4);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    .action-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .action-btn:hover::before {
+      left: 100%;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.6);
+    }
+
+    .action-btn:active {
+      transform: translateY(-2px) scale(0.98);
+    }
+
+    .action-btn:disabled {
+      background: var(--neutral-300);
+      cursor: not-allowed;
+      box-shadow: none;
+      opacity: 0.6;
+    }
+
+    .btn-secondary {
+      background: var(--gradient-card);
+      color: var(--primary-700);
+      border: 2px solid rgba(2, 132, 199, 0.2);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(2, 132, 199, 0.1);
+      border-color: var(--primary-400);
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 8px 24px rgba(2, 132, 199, 0.3);
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--primary-100);
+    }
+
+    .quiz-number {
+      font-weight: var(--font-semibold);
+      color: var(--primary-700);
+    }
+
+    .quiz-points {
+      background: var(--primary-500);
+      color: white;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 13px;
+      font-weight: var(--font-medium);
+    }
+
+    .timer-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--neutral-200);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+      margin-bottom: 15px;
+    }
+
+    .timer-progress {
+      height: 100%;
+      background: var(--primary-500);
+      transition: width 0.3s ease;
+    }
+
+    .timer-progress.warning {
+      background: var(--accent-500);
+    }
+
+    .timer-progress.danger {
+      background: #ef4444;
+    }
+
+    .quiz-question {
+      font-size: 17px;
+      font-weight: var(--font-semibold);
+      color: var(--neutral-800);
+      margin-bottom: 20px;
+      line-height: var(--leading-relaxed);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-option {
+      padding: 14px 16px;
+      border: 2px solid var(--neutral-200);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: white;
+    }
+
+    .quiz-option:hover {
+      border-color: var(--primary-400);
+      background: var(--primary-50);
+    }
+
+    .quiz-option.selected {
+      border-color: var(--primary-500);
+      background: var(--primary-50);
+    }
+
+    .quiz-option.correct {
+      border-color: var(--primary-500);
+      background: var(--primary-100);
+    }
+
+    .quiz-option.wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .quiz-option-circle {
+      width: 26px;
+      height: 26px;
+      border: 2px solid var(--neutral-400);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--font-semibold);
+      color: var(--neutral-500);
+      flex-shrink: 0;
+      font-size: 12px;
+    }
+
+    .quiz-option.selected .quiz-option-circle {
+      background: var(--primary-500);
+      border-color: var(--primary-500);
+      color: white;
+    }
+
+    .result-box {
+      text-align: center;
+      padding: 30px 20px;
+    }
+
+    .result-icon {
+      font-size: 64px;
+      margin-bottom: 15px;
+    }
+
+    .result-score {
+      font-size: 48px;
+      font-weight: var(--font-bold);
+      color: var(--primary-600);
+    }
+
+    .result-text {
+      font-size: 16px;
+      color: var(--neutral-600);
+      margin: 10px 0 20px;
+    }
+
+    .result-extra {
+      background: var(--accent-50);
+      border: 1px solid var(--accent-200);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin: 15px 0;
+      color: var(--accent-700);
+      font-weight: var(--font-medium);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn-group .action-btn {
+      flex: 1;
+      padding: 12px;
+    }
+
+    .explanation-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .explanation-modal.active {
+      display: flex;
+    }
+
+    .explanation-content {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 80vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .explanation-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--neutral-200);
+    }
+
+    .explanation-title {
+      font-size: 18px;
+      font-weight: var(--font-semibold);
+      color: var(--primary-800);
+    }
+
+    .explanation-close {
+      background: var(--neutral-100);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--neutral-600);
+    }
+
+    .explanation-item {
+      padding: 15px;
+      background: var(--primary-50);
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      border-left: 4px solid var(--primary-500);
+    }
+
+    .explanation-item.wrong {
+      background: #fef2f2;
+      border-left-color: #ef4444;
+    }
+
+    .explanation-question {
+      font-weight: var(--font-medium);
+      margin-bottom: 8px;
+      color: var(--neutral-800);
+    }
+
+    .explanation-answer {
+      font-size: 13px;
+      color: var(--primary-700);
+      margin-bottom: 4px;
+    }
+
+    .explanation-text {
+      font-size: 13px;
+      color: var(--neutral-600);
+      line-height: var(--leading-relaxed);
+    }
+
+    .checkin-form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-group label {
+      font-weight: var(--font-medium);
+      color: var(--primary-800);
+      font-size: 14px;
+    }
+
+    .input-group input,
+    .input-group select {
+      padding: 12px 14px;
+      border: 2px solid var(--primary-200);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: var(--primary-500);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+
+    .photo-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .photo-box {
+      border: 2px dashed var(--primary-300);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--primary-50);
+      transition: all 0.3s ease;
+    }
+
+    .photo-box:hover {
+      border-color: var(--primary-500);
+      background: var(--primary-100);
+    }
+
+    .photo-box.filled {
+      border-style: solid;
+      border-color: var(--primary-500);
+    }
+
+    .photo-icon {
+      font-size: 36px;
+      margin-bottom: 8px;
+    }
+
+    .photo-label {
+      font-size: 13px;
+      color: var(--neutral-600);
+    }
+
+    .photo-preview {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      margin-top: 10px;
+      display: none;
+    }
+
+    .photo-preview.show {
+      display: block;
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .honor-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .honor-card {
+      background: var(--primary-50);
+      border-radius: var(--radius-md);
+      padding: 15px 10px;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: 1px solid var(--primary-100);
+    }
+
+    .honor-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .honor-card.locked {
+      opacity: 0.5;
+      filter: grayscale(100%);
+    }
+
+    .honor-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .honor-name {
+      font-size: 11px;
+      font-weight: var(--font-semibold);
+      color: var(--primary-800);
+    }
+
+    .honor-date {
+      font-size: 10px;
+      color: var(--neutral-500);
+      margin-top: 4px;
+    }
+
+    .honor-detail-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+      padding: 20px;
+    }
+
+    .honor-detail-modal.active {
+      display: flex;
+    }
+
+    .honor-detail-content {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 30px;
+      width: 100%;
+      max-width: 350px;
+      text-align: center;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .honor-detail-icon {
+      font-size: 80px;
+      margin-bottom: 15px;
+    }
+
+    .honor-detail-name {
+      font-size: 22px;
+      font-weight: var(--font-bold);
+      color: var(--primary-800);
+      margin-bottom: 10px;
+    }
+
+    .honor-detail-desc {
+      font-size: 14px;
+      color: var(--neutral-600);
+      margin-bottom: 8px;
+    }
+
+    .honor-detail-date {
+      font-size: 12px;
+      color: var(--neutral-500);
+      margin-bottom: 20px;
+    }
+
+    .history-list {
+      max-height: 400px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background: var(--primary-50);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+      border: 1px solid var(--primary-100);
+    }
+
+    .history-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .history-icon {
+      font-size: 20px;
+    }
+
+    .history-text {
+      font-size: 14px;
+      color: var(--neutral-800);
+    }
+
+    .history-time {
+      font-size: 11px;
+      color: var(--neutral-500);
+      margin-top: 2px;
+    }
+
+    .history-points {
+      font-weight: var(--font-semibold);
+      color: var(--primary-600);
+      font-size: 16px;
+    }
+
+    .leaderboard {
+      margin-top: 15px;
+      border: 3px solid #3b82f6;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    }
+
+    .leaderboard-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      background: rgba(191, 219, 254, 0.8);
+      border-radius: var(--radius-md);
+      margin-bottom: 8px;
+    }
+
+    .leaderboard-rank {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--font-bold);
+      font-size: 14px;
+    }
+
+    .leaderboard-rank.gold {
+      background: linear-gradient(135deg, #ffd700, #ffb700);
+      color: white;
+    }
+
+    .leaderboard-rank.silver {
+      background: linear-gradient(135deg, #c0c0c0, #a0a0a0);
+      color: white;
+    }
+
+    .leaderboard-rank.bronze {
+      background: linear-gradient(135deg, #cd7f32, #a0522d);
+      color: white;
+    }
+
+    .leaderboard-rank.normal {
+      background: var(--neutral-200);
+      color: var(--neutral-700);
+    }
+
+    .leaderboard-name {
+      flex: 1;
+      font-weight: var(--font-medium);
+      color: var(--neutral-800);
+    }
+
+    .leaderboard-score {
+      font-weight: var(--font-semibold);
+      color: var(--primary-600);
+    }
+
+    .streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--accent-500);
+      color: white;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 12px;
+      font-weight: var(--font-semibold);
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      position: relative;
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 30px;
+      width: 90%;
+      max-width: 400px;
+      box-shadow: var(--shadow-xl);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      background: var(--neutral-100);
+      border: none;
+      border-radius: 50%;
+      font-size: 18px;
+      color: var(--neutral-600);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--neutral-200);
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: var(--font-bold);
+      color: var(--primary-800);
+      margin-bottom: 5px;
+    }
+
+    .modal-subtitle {
+      font-size: 14px;
+      color: var(--neutral-500);
+    }
+
+    .modal-tabs {
+      display: flex;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--primary-100);
+    }
+
+    .modal-tab {
+      flex: 1;
+      text-align: center;
+      padding: 12px;
+      cursor: pointer;
+      font-weight: var(--font-medium);
+      color: var(--neutral-500);
+      transition: all 0.3s ease;
+      border-bottom: 3px solid transparent;
+    }
+
+    .modal-tab.active {
+      color: var(--primary-600);
+      border-bottom-color: var(--primary-500);
+    }
+
+    .modal-form {
+      display: none;
+    }
+
+    .modal-form.active {
+      display: block;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--primary-200);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      margin-bottom: 12px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary-500);
+    }
+
+    .modal-btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+      color: white;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      font-weight: var(--font-semibold);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(52, 211, 153, 0.3);
+    }
+
+    .modal-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(52, 211, 153, 0.4);
+    }
+
+    .modal-footer {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      color: var(--neutral-600);
+    }
+
+    .modal-footer a {
+      color: var(--primary-600);
+      text-decoration: none;
+      font-weight: var(--font-semibold);
+    }
+
+    .new-honor-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 3000;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .new-honor-modal.active {
+      display: flex;
+    }
+
+    .new-honor-content {
+      background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-700) 100%);
+      border-radius: var(--radius-xl);
+      padding: 40px 30px;
+      width: 90%;
+      max-width: 350px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+      animation: bounceIn 0.5s ease;
+    }
+
+    @keyframes bounceIn {
+      0% {
+        transform: scale(0.3);
+        opacity: 0;
+      }
+
+      50% {
+        transform: scale(1.05);
+      }
+
+      70% {
+        transform: scale(0.95);
+      }
+
+      100% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .new-honor-icon {
+      font-size: 80px;
+      margin-bottom: 15px;
+      animation: iconBounce 1s ease infinite;
+    }
+
+    @keyframes iconBounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .new-honor-title {
+      font-size: 24px;
+      font-weight: var(--font-bold);
+      margin-bottom: 10px;
+    }
+
+    .new-honor-name {
+      font-size: 28px;
+      font-weight: var(--font-bold);
+      margin-bottom: 20px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .new-honor-btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    .new-honor-btn {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      font-weight: var(--font-semibold);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .new-honor-btn.primary {
+      background: white;
+      color: var(--primary-700);
+    }
+
+    .new-honor-btn.secondary {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    .new-honor-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .checkin-stats {
+      margin-left: auto;
+      font-size: 13px;
+      color: var(--neutral-500);
+    }
+
+    .checkin-stats strong {
+      color: var(--primary-600);
+      font-size: 16px;
+    }
+
+    .checkin-methods {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .method-card {
+      border-radius: 1rem;
+      padding: 18px 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.26s ease;
+      position: relative;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .method-card:nth-child(1) {
+      background: linear-gradient(135deg, #e0f2fe, #e0f7ff);
+      border-color: #bfdbfe;
+    }
+
+    .method-card:nth-child(2) {
+      background: linear-gradient(135deg, #fef3c7, #ffedd5);
+      border-color: #fed7aa;
+    }
+
+    .method-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(15, 118, 110, 0.18);
+    }
+
+    .method-icon {
+      font-size: 30px;
+      margin-bottom: 2px;
+    }
+
+    .method-title {
+      font-size: 15px;
+      font-weight: var(--font-semibold);
+      color: var(--neutral-900);
+    }
+
+    .method-desc {
+      font-size: 11px;
+      color: #4b5563;
+    }
+
+    .method-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--accent-500);
+      color: white;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      font-size: 10px;
+      font-weight: var(--font-semibold);
+    }
+
+    .quiz-action-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .quiz-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 18px 12px;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 13px;
+      font-weight: var(--font-semibold);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quiz-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .quiz-btn:hover::before {
+      left: 100%;
+    }
+
+    .quiz-btn.primary {
+      background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #2563eb 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .quiz-btn.primary:hover {
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(59, 130, 246, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    }
+
+    .quiz-btn.primary:active {
+      transform: translateY(-2px) scale(0.98);
+    }
+
+    .quiz-btn.secondary {
+      background: linear-gradient(145deg, #ffffff 0%, #eff6ff 100%);
+      color: var(--primary-700);
+      border: 2px solid var(--primary-200);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 1);
+    }
+
+    .quiz-btn.secondary:hover {
+      background: linear-gradient(145deg, #eff6ff 0%, #dbeafe 100%);
+      border-color: var(--primary-400);
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.2);
+    }
+
+    .quiz-btn.secondary:active {
+      transform: translateY(-2px) scale(0.98);
+    }
+
+    .quiz-btn-icon {
+      font-size: 26px;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    }
+
+    .quiz-btn.primary .quiz-btn-icon {
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+    }
+
+    .checkin-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 3000;
+      padding: 20px;
+    }
+
+    .checkin-modal.active {
+      display: flex;
+    }
+
+    .checkin-modal-content {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 30px 25px;
+      width: 100%;
+      max-width: 380px;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+      animation: modalSlideUp 0.3s ease;
+    }
+
+    @keyframes modalSlideUp {
+      from {
+        transform: translateY(50px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      background: var(--neutral-100);
+      border: none;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--neutral-600);
+      transition: all 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background: var(--neutral-200);
+    }
+
+    .modal-header-icon {
+      font-size: 48px;
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .checkin-modal-title {
+      font-size: 20px;
+      font-weight: var(--font-bold);
+      color: var(--primary-800);
+      text-align: center;
+      margin-bottom: 5px;
+    }
+
+    .checkin-modal-desc {
+      font-size: 13px;
+      color: var(--neutral-500);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .import-options {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .import-btn {
+      flex: 1;
+      background: var(--primary-50);
+      border: 2px solid var(--primary-100);
+      border-radius: var(--radius-lg);
+      padding: 15px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .import-btn:hover {
+      border-color: var(--primary-400);
+      transform: scale(1.02);
+    }
+
+    .import-btn.alipay:hover {
+      border-color: #1677ff;
+      background: #e6f4ff;
+    }
+
+    .import-btn.wechat:hover {
+      border-color: #07c160;
+      background: #f0fff4;
+    }
+
+    .import-btn.hello:hover {
+      border-color: #00a0e9;
+      background: #e6f7ff;
+    }
+
+    .import-btn.meituan:hover {
+      border-color: #ffd100;
+      background: #fffbe6;
+    }
+
+    .import-icon {
+      font-size: 28px;
+    }
+
+    .import-name {
+      font-size: 14px;
+      font-weight: var(--font-semibold);
+      color: var(--neutral-800);
+    }
+
+    .import-desc {
+      font-size: 10px;
+      color: var(--neutral-500);
+    }
+
+    .import-manual {
+      border-top: 1px solid var(--neutral-200);
+      padding-top: 15px;
+    }
+
+    .import-manual-title {
+      font-size: 13px;
+      color: var(--neutral-500);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .face-verify-area {
+      background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+      border-radius: var(--radius-lg);
+      padding: 40px 20px;
+      text-align: center;
+      color: white;
+      margin-bottom: 15px;
+    }
+
+    .face-icon {
+      font-size: 64px;
+      margin-bottom: 15px;
+      animation: facePulse 1.5s ease infinite;
+    }
+
+    @keyframes facePulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+    }
+
+    .face-text {
+      font-size: 16px;
+      font-weight: var(--font-medium);
+      margin-bottom: 15px;
+    }
+
+    .face-loading {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      margin: 0 auto;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .track-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .track-stat {
+      text-align: center;
+      padding: 10px;
+      background: var(--primary-50);
+      border-radius: var(--radius-md);
+    }
+
+    .track-stat-value {
+      font-size: 18px;
+      font-weight: var(--font-bold);
+      color: var(--primary-700);
+    }
+
+    .track-stat-label {
+      font-size: 10px;
+      color: var(--neutral-500);
+      margin-top: 2px;
+    }
+
+    .track-map {
+      background: linear-gradient(135deg, var(--neutral-100) 0%, var(--neutral-200) 100%);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      text-align: center;
+      margin-bottom: 15px;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .track-map-placeholder {
+      font-size: 24px;
+      color: var(--neutral-400);
+    }
+
+    .track-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .track-btn {
+      flex: 1;
+      padding: 14px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 16px;
+      font-weight: var(--font-semibold);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .track-btn.pause {
+      background: var(--accent-500);
+      color: white;
+    }
+
+    .track-btn.stop {
+      background: #ef4444;
+      color: white;
+    }
+
+    .track-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .track-btn.resume {
+      background: var(--primary-500);
+      color: white;
+    }
+
+    .rules-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 3000;
+      padding: 20px;
+    }
+
+    .rules-modal.active {
+      display: flex;
+    }
+
+    .rules-modal-content {
+      background: white;
+      border-radius: var(--radius-xl);
+      padding: 30px 25px;
+      width: 100%;
+      max-width: 400px;
+      max-height: 85vh;
+      overflow-y: auto;
+      position: relative;
+      animation: modalSlideUp 0.3s ease;
+    }
+
+    .rules-section {
+      background: var(--primary-50);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      margin-bottom: 12px;
+      border-left: 4px solid var(--primary-500);
+    }
+
+    .rules-title {
+      font-size: 15px;
+      font-weight: var(--font-semibold);
+      color: var(--primary-800);
+      margin-bottom: 10px;
+    }
+
+    .rules-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .rules-list li {
+      font-size: 12px;
+      color: var(--neutral-700);
+      padding: 6px 0;
+      border-bottom: 1px solid var(--primary-100);
+      line-height: 1.5;
+    }
+
+    .rules-list li:last-child {
+      border-bottom: none;
+    }
+
+    .rules-list li strong {
+      color: var(--primary-700);
+    }
+
+    .forum-rules {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+      border: 1px solid rgba(52, 211, 153, 0.3);
+    }
+
+    .forum-rules-title {
+      font-weight: 600;
+      color: var(--primary-700);
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+
+    .forum-rules-content {
+      font-size: 12px;
+      color: var(--neutral-600);
+      line-height: 1.6;
+    }
+
+    .forum-create-btn {
+      width: 100%;
+      margin-bottom: 15px;
+    }
+
+    .forum-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .forum-stat-item {
+      background: linear-gradient(145deg, #ffffff 0%, #f9fafb 100%);
+      padding: 15px 10px;
+      border-radius: 12px;
+      text-align: center;
+      border: 1px solid var(--primary-100);
+    }
+
+    .forum-stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary-600);
+    }
+
+    .forum-stat-label {
+      font-size: 11px;
+      color: var(--neutral-500);
+      margin-top: 4px;
+    }
+
+    .forum-posts {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .forum-post {
+      background: white;
+      border-radius: 16px;
+      padding: 15px;
+      border: 1px solid var(--primary-100);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .post-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .post-avatar {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .post-info {
+      flex: 1;
+    }
+
+    .post-author {
+      font-weight: 600;
+      color: var(--neutral-800);
+      font-size: 14px;
+    }
+
+    .post-time {
+      font-size: 11px;
+      color: var(--neutral-400);
+    }
+
+    .post-content {
+      font-size: 14px;
+      color: var(--neutral-700);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .post-image {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .post-actions {
+      display: flex;
+      gap: 20px;
+      padding-top: 10px;
+      border-top: 1px solid var(--primary-50);
+    }
+
+    .post-action-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      color: var(--neutral-500);
+      transition: all 0.2s;
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+
+    .post-action-btn:hover {
+      background: var(--primary-50);
+      color: var(--primary-600);
+    }
+
+    .post-action-btn.liked {
+      color: #ef4444;
+    }
+
+    .post-action-btn.liked .action-icon {
+      animation: heartBeat 0.3s ease;
+    }
+
+    @keyframes heartBeat {
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.3);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .action-count {
+      font-weight: 600;
+    }
+
+    .forum-modal {
+      max-width: 450px;
+    }
+
+    .forum-modal .modal-header {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary-600);
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--primary-100);
+      margin-bottom: 20px;
+    }
+
+    .post-photo-upload {
+      width: 100%;
+      height: 200px;
+      border: 2px dashed var(--primary-300);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 15px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .post-photo-upload:hover {
+      border-color: var(--primary-500);
+      background: var(--primary-50);
+    }
+
+    .post-photo-upload.has-photo {
+      border: none;
+    }
+
+    .upload-icon {
+      font-size: 40px;
+      margin-bottom: 8px;
+    }
+
+    .upload-text {
+      font-size: 14px;
+      color: var(--neutral-500);
+    }
+
+    .post-photo-preview {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .post-photo-preview.show {
+      display: block;
+    }
+
+    .post-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 12px;
+      border: 2px solid var(--primary-200);
+      border-radius: 12px;
+      font-size: 14px;
+      resize: vertical;
+      margin-bottom: 15px;
+      outline: none;
+      font-family: inherit;
+    }
+
+    .post-textarea:focus {
+      border-color: var(--primary-500);
+    }
+
+    .comment-section {
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid var(--primary-100);
+    }
+
+    .comment-input-area {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .comment-input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 2px solid var(--primary-200);
+      border-radius: 20px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .comment-input:focus {
+      border-color: var(--primary-500);
+    }
+
+    .comment-submit {
+      padding: 10px 16px;
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      border: none;
+      border-radius: 20px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    .comment-item {
+      display: flex;
+      gap: 10px;
+      padding: 10px;
+      background: var(--primary-50);
+      border-radius: 12px;
+    }
+
+    .comment-avatar {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .comment-content {
+      flex: 1;
+    }
+
+    .comment-author {
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--neutral-700);
+      margin-bottom: 4px;
+    }
+
+    .comment-text {
+      font-size: 13px;
+      color: var(--neutral-600);
+    }
+
+    .empty-posts {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--neutral-400);
+    }
+
+    .empty-posts-icon {
+      font-size: 48px;
+      margin-bottom: 10px;
+    }
+
+    .empty-posts-text {
+      font-size: 14px;
+    }
+
+    .floating-ai-ball {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 68px;
+      height: 68px;
+      z-index: 999;
+      cursor: pointer;
+      animation: ballFloat 4s ease-in-out infinite;
+    }
+
+    .floating-ai-ball:hover {
+      transform: translateY(-3px);
+    }
+
+    .ai-ball-dialog {
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      animation: dialogFloat 3s ease-in-out infinite;
+    }
+
+    .ai-ball-dialog-box {
+      background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #059669;
+      box-shadow:
+        0 4px 15px rgba(52, 211, 153, 0.2),
+        0 2px 8px rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      position: relative;
+    }
+
+    .ai-ball-dialog-box::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 10px solid #f0fdf4;
+      filter: drop-shadow(0 2px 0 rgba(52, 211, 153, 0.2));
+    }
+
+    .ai-ball-dialog-box::before {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 9px solid transparent;
+      border-right: 9px solid transparent;
+      border-top: 11px solid rgba(52, 211, 153, 0.3);
+      z-index: -1;
+    }
+
+    @keyframes dialogFloat {
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(-8px);
+        opacity: 0.9;
+      }
+    }
+
+    @keyframes ballFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      25% {
+        transform: translateY(-10px) rotate(2deg);
+      }
+
+      50% {
+        transform: translateY(-5px) rotate(0deg);
+      }
+
+      75% {
+        transform: translateY(-12px) rotate(-2deg);
+      }
+    }
+
+    .ai-ball-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .ai-ball-core {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, #22c55e 0%, #16a34a 60%, #0d9488 100%);
+      border-radius: 50%;
+      box-shadow:
+        0 6px 16px rgba(22, 163, 74, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      overflow: hidden;
+    }
+
+    .ai-ball-core::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 15px;
+      width: 20px;
+      height: 10px;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      filter: blur(3px);
+    }
+
+    .ai-ball-ring {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      animation: ringRotate 12s linear infinite;
+    }
+
+    @keyframes ringRotate {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .ai-ball-text {
+      display: none;
+    }
+
+    .ai-ball-particles,
+    .ai-ball-orbits {
+      display: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #34d399;
+      border-radius: 50%;
+      opacity: 0;
+      animation: particleFloat 3s ease-in-out infinite;
+    }
+
+    .particle:nth-child(1) {
+      top: 20%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .particle:nth-child(2) {
+      top: 80%;
+      left: 5%;
+      animation-delay: 0.5s;
+    }
+
+    .particle:nth-child(3) {
+      top: 10%;
+      left: 80%;
+      animation-delay: 1s;
+    }
+
+    .particle:nth-child(4) {
+      top: 70%;
+      left: 85%;
+      animation-delay: 1.5s;
+    }
+
+    .particle:nth-child(5) {
+      top: 50%;
+      left: 0%;
+      animation-delay: 2s;
+    }
+
+    .particle:nth-child(6) {
+      top: 30%;
+      left: 90%;
+      animation-delay: 2.5s;
+    }
+
+    @keyframes particleFloat {
+
+      0%,
+      100% {
+        opacity: 0;
+        transform: translateY(0) scale(0.5);
+      }
+
+      50% {
+        opacity: 1;
+        transform: translateY(-15px) scale(1);
+      }
+    }
+
+    .ai-ball-orbits {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+    }
+
+    .orbit {
+      position: absolute;
+      border: 1px dashed rgba(52, 211, 153, 0.3);
+      border-radius: 50%;
+      animation: orbitPulse 3s ease-in-out infinite;
+    }
+
+    .orbit:nth-child(1) {
+      width: 80px;
+      height: 80px;
+      top: 10px;
+      left: 10px;
+      animation-delay: 0s;
+    }
+
+    .orbit:nth-child(2) {
+      width: 92px;
+      height: 92px;
+      top: 4px;
+      left: 4px;
+      animation-delay: 1s;
+    }
+
+    @keyframes orbitPulse {
+
+      0%,
+      100% {
+        opacity: 0.3;
+        border-color: rgba(52, 211, 153, 0.2);
+      }
+
+      50% {
+        opacity: 0.8;
+        border-color: rgba(52, 211, 153, 0.5);
+      }
+    }
+
+    .ai-chat-panel {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 92%;
+      max-width: 520px;
+      max-height: 70vh;
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(15, 118, 110, 0.3);
+      z-index: 2001;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #e2f1e8;
+      backdrop-filter: blur(10px);
+    }
+
+    .ai-chat-panel.active {
+      display: flex;
+      animation: popInCenter 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes popInCenter {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -55%) scale(0.95);
+        box-shadow: 0 10px 20px rgba(15, 118, 110, 0.1);
+      }
+
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 24px 60px rgba(15, 118, 110, 0.3);
+      }
+    }
+
+    .ai-chat-header {
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ai-chat-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .ai-chat-header:hover::before {
+      left: 100%;
+    }
+
+    .ai-chat-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: white;
+      font-weight: 600;
+      font-size: 18px;
+      z-index: 1;
+    }
+
+    .ai-chat-title span:first-child {
+      font-size: 28px;
+      animation: bounce 2s infinite;
+    }
+
+    .ai-chat-close {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      z-index: 1;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .ai-chat-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: rotate(90deg) scale(1.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .ai-chat-box {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      background: linear-gradient(180deg, #f0fdf4 0%, white 100%);
+      min-height: 200px;
+      scroll-behavior: smooth;
+    }
+
+    .ai-chat-box::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .ai-chat-box::-webkit-scrollbar-track {
+      background: rgba(52, 211, 153, 0.1);
+      border-radius: 3px;
+    }
+
+    .ai-chat-box::-webkit-scrollbar-thumb {
+      background: rgba(52, 211, 153, 0.5);
+      border-radius: 3px;
+    }
+
+    .ai-chat-box::-webkit-scrollbar-thumb:hover {
+      background: rgba(52, 211, 153, 0.7);
+    }
+
+    .ai-msg {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      animation: fadeIn 0.3s ease;
+      align-items: flex-start;
+    }
+
+    .ai-avatar {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(52, 211, 153, 0.3);
+      animation: pulse 2s infinite;
+    }
+
+    .ai-msg-content {
+      background: white;
+      padding: 16px 20px;
+      border-radius: 20px;
+      border-bottom-left-radius: 6px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--neutral-700);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      max-width: 80%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ai-msg-content::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+    }
+
+    .user-msg {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+      animation: fadeIn 0.3s ease;
+      align-items: flex-start;
+    }
+
+    .user-msg .ai-msg-content {
+      background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+      color: white;
+      border-radius: 20px;
+      border-bottom-right-radius: 6px;
+    }
+
+    .user-msg .ai-msg-content::before {
+      background: linear-gradient(135deg, var(--primary-400) 0%, var(--primary-500) 100%);
+    }
+
+    .ai-typing {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      align-items: flex-start;
+    }
+
+    .ai-typing-indicator {
+      background: white;
+      padding: 16px 20px;
+      border-radius: 20px;
+      border-bottom-left-radius: 6px;
+      display: flex;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+
+    .ai-typing-indicator::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+    }
+
+    .ai-typing-indicator span {
+      width: 10px;
+      height: 10px;
+      background: var(--primary-400);
+      border-radius: 50%;
+      animation: typing 1.4s infinite;
+      box-shadow: 0 2px 4px rgba(52, 211, 153, 0.3);
+    }
+
+    .ai-typing-indicator span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .ai-typing-indicator span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes typing {
+
+      0%,
+      60%,
+      100% {
+        transform: translateY(0);
+        opacity: 0.6;
+      }
+
+      30% {
+        transform: translateY(-8px);
+        opacity: 1;
+      }
+    }
+
+    .ai-chat-input {
+      display: flex;
+      padding: 16px 20px;
+      gap: 12px;
+      background: white;
+      border-top: 1px solid var(--primary-100);
+      position: relative;
+    }
+
+    .ai-chat-input::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 20px;
+      right: 20px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--primary-200), transparent);
+    }
+
+    .ai-chat-input input {
+      flex: 1;
+      padding: 14px 20px;
+      border: 2px solid var(--primary-100);
+      border-radius: 28px;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .ai-chat-input input:focus {
+      border-color: var(--primary-400);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.15), inset 0 2px 4px rgba(0, 0, 0, 0.05);
+      background: white;
+    }
+
+    .ai-chat-input input::placeholder {
+      color: var(--neutral-400);
+      font-weight: var(--font-medium);
+      letter-spacing: 0.02em;
+    }
+
+    .ai-send-btn {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 16px rgba(52, 211, 153, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ai-send-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .ai-send-btn:hover::before {
+      left: 100%;
+    }
+
+    .ai-send-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(52, 211, 153, 0.5);
+    }
+
+    .ai-send-btn:active {
+      transform: scale(0.95);
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 25px;
+      padding: 20px;
+      font-size: 12px;
+      color: var(--neutral-600);
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--primary-100);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 16px;
+      }
+
+      header {
+        padding: 20px;
+      }
+
+      header h1 {
+        font-size: 2rem;
+      }
+
+      header p {
+        font-size: 14px;
+      }
+
+      .nav-tabs {
+        padding: 10px;
+      }
+
+      .nav-tab {
+        padding: 10px 14px;
+        font-size: 13px;
+      }
+
+      .section-card {
+        padding: 20px;
+        margin: 16px 0;
+      }
+
+      .section-title {
+        font-size: 18px;
+        margin-bottom: 16px;
+      }
+
+      .stats-row {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .stat-box {
+        padding: 16px 12px;
+      }
+
+      .stat-value {
+        font-size: 24px;
+      }
+
+      .action-btn {
+        padding: 14px 16px;
+        font-size: 15px;
+      }
+
+      .btn-group {
+        flex-direction: column;
+      }
+
+      .chat-box {
+        height: 350px;
+      }
+
+      .input-area {
+        gap: 8px;
+      }
+
+      input[type="text"] {
+        padding: 14px 20px;
+      }
+
+      .send-btn {
+        width: 50px;
+        height: 50px;
+      }
+
+      .honor-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .photo-section {
+        grid-template-columns: 1fr;
+      }
+
+      .track-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .forum-stats {
+        gap: 8px;
+      }
+
+      .forum-stat-item {
+        padding: 12px 8px;
+      }
+
+      .forum-stat-value {
+        font-size: 20px;
+      }
+
+      .forum-modal {
+        max-width: 95%;
+      }
+
+      .post-photo-upload {
+        height: 180px;
+      }
+
+      .floating-ai-ball {
+        width: 70px;
+        height: 70px;
+        bottom: 20px;
+        right: 20px;
+      }
+
+      .ai-ball-core {
+        width: 55px;
+        height: 55px;
+        font-size: 22px;
+      }
+
+      .ai-ball-text span {
+        transform-origin: 0 40px;
+        font-size: 10px;
+      }
+
+      .orbit:nth-child(1) {
+        width: 65px;
+        height: 65px;
+        top: 7px;
+        left: 7px;
+      }
+
+      .orbit:nth-child(2) {
+        width: 74px;
+        height: 74px;
+        top: 3px;
+        left: 3px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 12px;
+      }
+
+      header {
+        padding: 18px;
+      }
+
+      header h1 {
+        font-size: 1.8rem;
+      }
+
+      .nav-tab {
+        min-width: 70px;
+        padding: 8px 12px;
+        font-size: 12px;
+      }
+
+      .section-card {
+        padding: 16px;
+      }
+
+      .stat-box {
+        padding: 14px 10px;
+      }
+
+      .stat-value {
+        font-size: 22px;
+      }
+
+      .stat-label {
+        font-size: 12px;
+      }
+
+      .chat-box {
+        height: 300px;
+      }
+
+      input[type="text"] {
+        padding: 12px 18px;
+        font-size: 14px;
+      }
+
+      .send-btn {
+        width: 46px;
+        height: 46px;
+      }
+
+      .honor-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .track-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .floating-ai-ball {
+        width: 60px;
+        height: 60px;
+        bottom: 15px;
+        right: 15px;
+      }
+
+      .ai-ball-core {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+      }
+
+      .ai-ball-dialog-box {
+        font-size: 11px;
+        padding: 8px 12px;
+      }
+
+      .nav-tabs {
+        padding: 8px;
+        gap: 6px;
+      }
+
+      .nav-tab {
+        min-width: auto;
+        padding: 10px 8px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="hero-section">
+      <div class="hero-header">
+        <div class="logo">
+          <span class="logo-icon">🌱</span>
+          <div>
+            <span class="logo-text">碳普惠</span>
+            <p class="user-hint">校园碳普惠 · 记录你的每一分绿色</p>
+          </div>
+        </div>
+        <div class="user-section">
+          <div class="user-info">
+            <div class="user-avatar" id="userAvatar">👤</div>
+            <div class="user-details">
+              <h3 id="userName">未登录</h3>
+              <p>积分: <span id="headerPoints">0</span></p>
+            </div>
+          </div>
+          <button class="header-btn" id="loginBtn" onclick="handleLogin()">登录</button>
+        </div>
+      </div>
+      <div class="hero-main">
+        <div class="hero-content">
+          <div>
+            <div class="hero-meta">碳积分账户 · 等级 <span id="heroLevel">Lv.1</span></div>
+            <h2 class="hero-title">低碳生活，绿色未来</h2>
+            <p class="hero-subtitle">通过日常环保行为，积累碳积分，兑换绿色好礼</p>
+          </div>
+          <div class="hero-footer-row">
+            <button class="hero-cta" onclick="showQuickActions()">开始行动</button>
+            <button class="hero-cta enterprise-cta" onclick="showEnterpriseModal()">企业入驻</button>
+            <div class="hero-summary">
+              <div class="hero-summary-item">
+                <span class="hero-summary-label">总积分</span>
+                <span class="hero-summary-value" id="heroTotalPoints">0</span>
+              </div>
+              <div class="hero-summary-item">
+                <span class="hero-summary-label">今日获得</span>
+                <span class="hero-summary-value" id="heroTodayPoints">0</span>
+              </div>
+              <div class="hero-summary-item">
+                <span class="hero-summary-label">连续低碳天数</span>
+                <span class="hero-summary-value" id="heroStreakDays">0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="hero-level-badge">
+            <span>当前等级</span>
+            <span class="hero-level-tag" id="heroLevelTag">Lv.1 新手环保家</span>
+          </div>
+          <div class="hero-circle"></div>
+        </div>
+      </div>
+      <div class="floating-elements">
+        <div class="floating-element">🌿</div>
+        <div class="floating-element">💧</div>
+        <div class="floating-element">☀️</div>
+        <div class="floating-element">🍃</div>
+      </div>
+    </div>
+
+    <div class="nav-tabs">
+      <button class="nav-tab active" data-tab="school">
+        <span class="nav-tab-icon">📚</span>
+        <span>知识学堂</span>
+      </button>
+      <button class="nav-tab" data-tab="checkin">
+        <span class="nav-tab-icon">🚶</span>
+        <span>绿色出行</span>
+      </button>
+      <button class="nav-tab" data-tab="plate">
+        <span class="nav-tab-icon">🍽️</span>
+        <span>光盘行动</span>
+      </button>
+      <button class="nav-tab" data-tab="forum">
+        <span class="nav-tab-icon">💬</span>
+        <span>绿色贴吧</span>
+      </button>
+      <button class="nav-tab" data-tab="honor">
+        <span class="nav-tab-icon">🏆</span>
+        <span>荣誉墙</span>
+      </button>
+      <button class="nav-tab" data-tab="profile">
+        <span class="nav-tab-icon">👤</span>
+        <span>个人中心</span>
+      </button>
+    </div>
+
+    <!-- 低碳学堂 - 每日答题 -->
+    <div id="school-tab" class="tab-content active">
+      <div class="section-card" id="school-main">
+        <div class="section-title">
+          <span>📚</span>
+          <span>每日答题得积分</span>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-value" id="quizStatus">未答题</div>
+            <div class="stat-label">今日状态</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="quizConsecutive">0</div>
+            <div class="stat-label">连续天数</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="quizTotal">0</div>
+            <div class="stat-label">累计答对</div>
+          </div>
+        </div>
+        <div class="quiz-action-buttons">
+          <button class="quiz-btn primary" id="startQuizBtn" onclick="startQuiz()">
+            <span class="quiz-btn-icon">🎯</span>
+            <span>开始今日答题</span>
+          </button>
+          <button class="quiz-btn secondary" onclick="showQuizHistory()">
+            <span class="quiz-btn-icon">📋</span>
+            <span>答题记录</span>
+          </button>
+          <button class="quiz-btn secondary" onclick="showQuizRules()">
+            <span class="quiz-btn-icon">📖</span>
+            <span>规则说明</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-card" id="quiz-card" style="display: none;">
+        <div class="quiz-header">
+          <span class="quiz-number" id="quizNumber">1/5</span>
+          <span class="quiz-points" id="quizPoints">已获 0 分</span>
+        </div>
+        <div class="timer-bar">
+          <div class="timer-progress" id="timerProgress" style="width: 100%"></div>
+        </div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+      </div>
+
+      <div class="section-card" id="quiz-result" style="display: none;">
+        <div class="result-box">
+          <div class="result-icon" id="resultIcon">🎉</div>
+          <div class="result-score" id="resultScore">0/5</div>
+          <div class="result-text" id="resultText"></div>
+          <div class="result-extra" id="resultExtra" style="display: none;"></div>
+        </div>
+        <div class="btn-group">
+          <button class="action-btn btn-secondary" onclick="showExplanation()">查看解析</button>
+          <button class="action-btn btn-secondary" onclick="practiceQuiz()">再学一次</button>
+          <button class="action-btn" onclick="backToSchool()">返回</button>
+        </div>
+      </div>
+
+      <div class="section-card" id="quiz-history" style="display: none;">
+        <div class="section-title">
+          <span>📋</span>
+          <span>答题记录</span>
+        </div>
+        <div class="history-list" id="historyList"></div>
+        <button class="action-btn btn-secondary" style="margin-top: 15px;" onclick="backToSchool()">返回</button>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">
+          <span>🏆</span>
+          <span>本周排行榜</span>
+        </div>
+        <div class="leaderboard" id="leaderboard"></div>
+      </div>
+    </div>
+
+    <!-- 出行打卡 -->
+    <div id="checkin-tab" class="tab-content">
+      <div class="section-card">
+        <div class="section-title">
+          <span>🚶</span>
+          <span>今日数据</span>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-value" id="totalWalkDistance">0.0</div>
+            <div class="stat-label">步行公里</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="totalBikeDistance">0.0</div>
+            <div class="stat-label">骑行公里</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="totalCarbon">0</div>
+            <div class="stat-label">减排克数</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">
+          <span>🚶</span>
+          <span>步行打卡</span>
+          <div class="checkin-stats">
+            <span id="walkTodayBadge">今日积分: <strong id="walkToday">0</strong></span>
+          </div>
+        </div>
+        <div class="checkin-methods">
+          <div class="method-card" onclick="selectWalkMethod('import')">
+            <div class="method-icon">📱</div>
+            <div class="method-title">导入步数</div>
+            <div class="method-desc">从支付宝/微信导入步数数据</div>
+            <div class="method-badge">推荐</div>
+          </div>
+          <div class="method-card" onclick="selectWalkMethod('track')">
+            <div class="method-icon">🎥</div>
+            <div class="method-title">开始运动</div>
+            <div class="method-desc">人脸识别 + GPS实时追踪</div>
+          </div>
+        </div>
+        <p style="font-size: 12px; color: var(--neutral-500); margin-top: 15px;">💡
+          规则：速度＜12km/h有效，满800米按1公里算，+2分/公里，每日上限10分</p>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">
+          <span>🚴</span>
+          <span>骑行打卡</span>
+          <div class="checkin-stats">
+            <span id="bikeTodayBadge">今日积分: <strong id="bikeToday">0</strong></span>
+          </div>
+        </div>
+        <div class="checkin-methods">
+          <div class="method-card" onclick="selectBikeMethod('import')">
+            <div class="method-icon">📱</div>
+            <div class="method-title">导入数据</div>
+            <div class="method-desc">从哈啰/美团导入骑行记录</div>
+            <div class="method-badge">推荐</div>
+          </div>
+          <div class="method-card" onclick="selectBikeMethod('track')">
+            <div class="method-icon">🎥</div>
+            <div class="method-title">开始骑行</div>
+            <div class="method-desc">人脸识别 + 实时追踪</div>
+          </div>
+        </div>
+        <p style="font-size: 12px; color: var(--neutral-500); margin-top: 15px;">💡 规则：速度15-35km/h有效，+1分/公里，每日上限15分</p>
+      </div>
+    </div>
+
+    <!-- 导入步数弹窗 -->
+    <div class="checkin-modal" id="walkImportModal">
+      <div class="checkin-modal-content">
+        <button class="modal-close-btn" onclick="closeWalkImportModal()">×</button>
+        <div class="modal-header-icon">📱</div>
+        <div class="checkin-modal-title">导入步数数据</div>
+        <div class="checkin-modal-desc">选择要导入的平台</div>
+        <div class="import-options">
+          <div class="import-btn alipay" onclick="importFromAlipay('walk')">
+            <span class="import-icon">💙</span>
+            <span class="import-name">支付宝</span>
+            <span class="import-desc">运动步数</span>
+          </div>
+          <div class="import-btn wechat" onclick="importFromWechat('walk')">
+            <span class="import-icon">💚</span>
+            <span class="import-name">微信</span>
+            <span class="import-desc">微信运动</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 步行运动追踪弹窗 -->
+    <div class="checkin-modal" id="walkTrackModal">
+      <div class="checkin-modal-content">
+        <button class="modal-close-btn" onclick="closeWalkTrackModal()">×</button>
+        <div class="face-verify-area" id="walkFaceArea">
+          <div class="face-icon">📷</div>
+          <div class="face-text">正在进行人脸识别...</div>
+          <div class="face-loading"></div>
+        </div>
+        <div class="track-area" id="walkTrackArea" style="display: none;">
+          <div class="track-stats">
+            <div class="track-stat">
+              <div class="track-stat-value" id="walkTrackDistance">0.00</div>
+              <div class="track-stat-label">公里</div>
+            </div>
+            <div class="track-stat">
+              <div class="track-stat-value" id="walkTrackTime">00:00</div>
+              <div class="track-stat-label">用时</div>
+            </div>
+            <div class="track-stat">
+              <div class="track-stat-value" id="walkTrackPace">0'00"</div>
+              <div class="track-stat-label">配速</div>
+            </div>
+            <div class="track-stat">
+              <div class="track-stat-value" id="walkTrackPoints">0</div>
+              <div class="track-stat-label">积分</div>
+            </div>
+          </div>
+          <div class="track-map">
+            <div class="track-map-placeholder">
+              🗺️ 运动轨迹</div>
+          </div>
+          <div class="track-actions">
+            <button class="track-btn pause" id="walkTrackBtn" onclick="toggleWalkTracking()">暂停</button>
+            <button class="track-btn stop" onclick="stopWalkTracking()">结束</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 导入骑行数据弹窗 -->
+    <div class="checkin-modal" id="bikeImportModal">
+      <div class="checkin-modal-content">
+        <button class="modal-close-btn" onclick="closeBikeImportModal()">×</button>
+        <div class="modal-header-icon">📱</div>
+        <div class="checkin-modal-title">导入骑行记录</div>
+        <div class="checkin-modal-desc">选择要导入的平台</div>
+        <div class="import-options">
+          <div class="import-btn hello" onclick="importFromHello('bike')">
+            <span class="import-icon">🚲</span>
+            <span class="import-name">哈啰</span>
+            <span class="import-desc">哈啰骑行</span>
+          </div>
+          <div class="import-btn meituan" onclick="importFromMeituan('bike')">
+            <span class="import-icon">🛵</span>
+            <span class="import-name">美团</span>
+            <span class="import-desc">美团单车</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 骑行运动追踪弹窗 -->
+    <div class="checkin-modal" id="bikeTrackModal">
+      <div class="checkin-modal-content">
+        <button class="modal-close-btn" onclick="closeBikeTrackModal()">×</button>
+        <div class="face-verify-area" id="bikeFaceArea">
+          <div class="face-icon">📷</div>
+          <div class="face-text">正在进行人脸识别...</div>
+          <div class="face-loading"></div>
+        </div>
+        <div class="track-area" id="bikeTrackArea" style="display: none;">
+          <div class="track-stats">
+            <div class="track-stat">
+              <div class="track-stat-value" id="bikeTrackDistance">0.00</div>
+              <div class="track-stat-label">公里</div>
+            </div>
+            <div class="track-stat">
+              <div class="track-stat-value" id="bikeTrackTime">00:00</div>
+              <div class="track-stat-label">用时</div>
+            </div>
+            <div class="track-stat">
+              <div class="track-stat-value" id="bikeTrackPace">0'00"</div>
+              <div class="track-stat-label">平均速度</div>
+            </div>
+            <div class="track-stat">
+              <div class="track-stat-value" id="bikeTrackPoints">0</div>
+              <div class="track-stat-label">积分</div>
+            </div>
+          </div>
+          <div class="track-map">
+            <div class="track-map-placeholder">
+              🗺️ 运动轨迹</div>
+          </div>
+          <div class="track-actions">
+            <button class="track-btn pause" id="bikeTrackBtn" onclick="toggleBikeTracking()">暂停</button>
+            <button class="track-btn stop" onclick="stopBikeTracking()">结束</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 光盘行动 -->
+    <div id="plate-tab" class="tab-content">
+      <div class="section-card">
+        <div class="section-title">
+          <span>🍽️</span>
+          <span>光盘行动打卡</span>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-value" id="plateToday">0</div>
+            <div class="stat-label">今日打卡</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="plateStreak">0</div>
+            <div class="stat-label">连续打卡</div>
+            <div class="streak-badge" id="streakBadge" style="display: none; margin-top: 5px;">🔥 坚持中</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">2</div>
+            <div class="stat-label">每日上限</div>
+          </div>
+        </div>
+        <form class="checkin-form" id="plateForm">
+          <div class="photo-section">
+            <div class="photo-box" id="beforePhotoBox" onclick="document.getElementById('beforePhoto').click()">
+              <div class="photo-icon">📷</div>
+              <div class="photo-label">饭前照片</div>
+              <img class="photo-preview" id="beforePreview">
+            </div>
+            <div class="photo-box" id="afterPhotoBox" onclick="document.getElementById('afterPhoto').click()">
+              <div class="photo-icon">📷</div>
+              <div class="photo-label">饭后照片</div>
+              <img class="photo-preview" id="afterPreview">
+            </div>
+          </div>
+          <input type="file" id="beforePhoto" accept="image/*" onchange="handlePhoto(this, 'before')">
+          <input type="file" id="afterPhoto" accept="image/*" onchange="handlePhoto(this, 'after')">
+          <button type="submit" class="action-btn">提交打卡 +2分</button>
+        </form>
+        <p style="font-size: 12px; color: var(--neutral-500); margin-top: 10px;">💡 每天可打卡2次，连续7天+5分，30天+30分，365天+500分
+        </p>
+      </div>
+    </div>
+
+    <!-- 绿色贴吧 -->
+    <div id="forum-tab" class="tab-content">
+      <div class="section-card">
+        <div class="section-title">
+          <span>🌱</span>
+          <span>绿色贴吧</span>
+        </div>
+
+        <div class="forum-rules">
+          <div class="forum-rules-title">📋 发帖规则</div>
+          <div class="forum-rules-content">
+            1. 上传绿色实况照片/视频（步行、骑行、光盘行动、垃圾分类等）<br>
+            2. 每篇帖子需搭配文字描述说明低碳行为
+          </div>
+          <div class="forum-rules-title" style="margin-top: 10px;">🎁 积分激励</div>
+          <div class="forum-rules-content">
+            • 帖子获5个赞 → +2碳积分<br>
+            • 有效评论 → +0.5碳积分（每日上限1积分）
+          </div>
+        </div>
+
+        <button class="action-btn forum-create-btn" onclick="openCreatePostModal()">✏️ 发布绿色实况</button>
+
+        <div class="forum-stats">
+          <div class="forum-stat-item">
+            <div class="forum-stat-value" id="forumPostCount">0</div>
+            <div class="forum-stat-label">帖子数</div>
+          </div>
+          <div class="forum-stat-item">
+            <div class="forum-stat-value" id="forumLikeCount">0</div>
+            <div class="forum-stat-label">获赞数</div>
+          </div>
+          <div class="forum-stat-item">
+            <div class="forum-stat-value" id="forumTodayCommentScore">0</div>
+            <div class="forum-stat-label">今日评论积分</div>
+          </div>
+        </div>
+
+        <div class="forum-posts" id="forumPosts">
+        </div>
+      </div>
+    </div>
+
+    <!-- 发帖弹窗 -->
+    <div class="modal-overlay" id="createPostModal">
+      <div class="modal forum-modal">
+        <div class="modal-header">
+          <span>发布绿色实况</span>
+          <button class="modal-close" onclick="closeCreatePostModal()">×</button>
+        </div>
+        <div class="modal-body">
+          <div class="post-photo-upload" onclick="document.getElementById('postPhoto').click()">
+            <div class="upload-icon">📷</div>
+            <div class="upload-text">点击添加照片/视频</div>
+            <img class="post-photo-preview" id="postPhotoPreview">
+          </div>
+          <input type="file" id="postPhoto" accept="image/*" onchange="handlePostPhoto(this)" style="display:none;">
+          <textarea class="post-textarea" id="postContent" placeholder="分享你的低碳行为和感受..."></textarea>
+          <button class="action-btn" onclick="submitPost()">发布帖子</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 评论弹窗 -->
+    <div class="modal-overlay" id="commentModal">
+      <div class="modal forum-modal">
+        <div class="modal-header">
+          <span>帖子详情</span>
+          <button class="modal-close" onclick="closeCommentModal()">×</button>
+        </div>
+        <div class="modal-body" id="commentModalBody">
+        </div>
+      </div>
+    </div>
+
+    <!-- 荣誉徽章 -->
+    <div id="honor-tab" class="tab-content">
+      <div class="section-card">
+        <div class="section-title">
+          <span>🏅</span>
+          <span>我的荣誉</span>
+          <span style="margin-left: auto; font-size: 14px; color: var(--neutral-500);" id="honorCount">0/8</span>
+        </div>
+        <div class="honor-grid" id="honorGrid"></div>
+      </div>
+    </div>
+
+    <!-- 个人中心 -->
+    <div id="profile-tab" class="tab-content">
+      <div class="section-card">
+        <div class="section-title">
+          <span>👤</span>
+          <span>个人信息</span>
+        </div>
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-value" id="profilePoints">0</div>
+            <div class="stat-label">总积分</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="profileDays">0</div>
+            <div class="stat-label">使用天数</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="profileHonors">0</div>
+            <div class="stat-label">获得徽章</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-title">
+          <span>📋</span>
+          <span>积分明细</span>
+        </div>
+        <div class="history-list" id="pointsHistory"></div>
+      </div>
+    </div>
+
+    <div class="floating-ai-ball" onclick="toggleAIChat()">
+      <div class="ai-ball-dialog">
+        <div class="ai-ball-dialog-box">👋 欢迎使用碳普惠AI助手</div>
+      </div>
+      <div class="ai-ball-container">
+        <div class="ai-ball-orbits">
+          <div class="orbit"></div>
+          <div class="orbit"></div>
+        </div>
+        <div class="ai-ball-particles">
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+          <div class="particle"></div>
+        </div>
+        <div class="ai-ball-ring" id="aiBallRing">
+          <div class="ai-ball-text">
+            <span style="--i: 0">碳</span>
+            <span style="--i: 1">普</span>
+            <span style="--i: 2">惠</span>
+            <span style="--i: 3">A</span>
+            <span style="--i: 4">I</span>
+            <span style="--i: 5">助</span>
+            <span style="--i: 6">手</span>
+            <span style="--i: 7">✨</span>
+            <span style="--i: 8">碳</span>
+            <span style="--i: 9">普</span>
+            <span style="--i: 10">惠</span>
+            <span style="--i: 11">A</span>
+            <span style="--i: 12">I</span>
+            <span style="--i: 13">助</span>
+          </div>
+        </div>
+        <div class="ai-ball-core">
+          🌱
+        </div>
+      </div>
+    </div>
+
+    <div class="ai-chat-panel" id="aiChatPanel">
+      <div class="ai-chat-header">
+        <div class="ai-chat-title">
+          <span>💚</span>
+          <span>碳普惠助手</span>
+        </div>
+        <button class="ai-chat-close" onclick="toggleAIChat()">×</button>
+      </div>
+      <div class="ai-chat-box" id="aiChatBox">
+        <div class="ai-msg">
+          <div class="ai-avatar">💚</div>
+          <div class="ai-msg-content">
+            你好，我是碳普惠小助手，你可以问我关于碳普惠、低碳生活、碳积分获取等问题。
+          </div>
+        </div>
+        <div class="ai-chat-input">
+          <input type="text" id="aiInput" placeholder="输入你的问题..." onkeypress="if(event.key==='Enter') sendAIMsg()">
+          <button class="ai-send-btn" onclick="sendAIMsg()">➤</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 规则说明弹窗 -->
+    <div class="rules-modal" id="rulesModal">
+      <div class="rules-modal-content">
+        <button class="modal-close-btn" onclick="closeRulesModal()">×</button>
+        <div class="modal-header-icon">📋</div>
+        <div class="checkin-modal-title">答题规则说明</div>
+        <div class="rules-section">
+          <div class="rules-title">📚 题库规则</div>
+          <ul class="rules-list">
+            <li><strong>题目分类：</strong>低碳知识类(50%)、场景实践类(50%)</li>
+            <li><strong>每日抽取：</strong>每日从各分类随机抽取，确保两类都有覆盖</li>
+            <li><strong>题目数量：</strong>每日固定5题</li>
+            <li><strong>题目难度：</strong>分为简单/中等/困难三级，每日混合出现</li>
+          </ul>
+        </div>
+        <div class="rules-section">
+          <div class="rules-title">⭐ 积分规则</div>
+          <ul class="rules-list">
+            <li><strong>基础得分：</strong>1分/题，每日前5题有效</li>
+            <li><strong>全部答对奖励：</strong>+2分（当日5题全部答对时发放）</li>
+            <li><strong>连续7天答题：</strong>+10分（第7天额外发放）</li>
+            <li><strong>连续30天答题：</strong>+50分（第30天额外发放）</li>
+            <li><strong>每日上限：</strong>7分（基础5分 + 全对奖励2分）</li>
+          </ul>
+        </div>
+        <button class="action-btn" style="margin-top: 15px;" onclick="closeRulesModal()">我知道了</button>
+      </div>
+    </div>
+
+    <!-- 解析弹窗 -->
+    <div class="explanation-modal" id="explanationModal">
+      <div class="explanation-content">
+        <div class="explanation-header">
+          <span class="explanation-title">📖 答案解析</span>
+          <button class="explanation-close" onclick="closeExplanation()">×</button>
+        </div>
+        <div id="explanationList"></div>
+      </div>
+    </div>
+
+    <!-- 荣誉详情弹窗 -->
+    <div class="honor-detail-modal" id="honorDetailModal">
+      <div class="honor-detail-content">
+        <div class="honor-detail-icon" id="honorDetailIcon"></div>
+        <div class="honor-detail-name" id="honorDetailName"></div>
+        <div class="honor-detail-desc" id="honorDetailDesc"></div>
+        <div class="honor-detail-date" id="honorDetailDate"></div>
+        <button class="action-btn" onclick="closeHonorDetail()">关闭</button>
+      </div>
+    </div>
+
+    <!-- 新荣誉获得弹窗 -->
+    <div class="new-honor-modal" id="newHonorModal">
+      <div class="new-honor-content">
+        <div class="new-honor-icon" id="newHonorIcon">🎉</div>
+        <div class="new-honor-title">恭喜获得</div>
+        <div class="new-honor-name" id="newHonorName">荣誉徽章</div>
+        <div class="new-honor-btn-group">
+          <button class="new-honor-btn primary" onclick="viewHonor()">立即查看</button>
+          <button class="new-honor-btn secondary" onclick="closeNewHonor()">稍后</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 企业入驻弹窗 -->
+    <div class="modal-overlay" id="enterpriseModal">
+      <div class="modal">
+        <button class="modal-close" onclick="closeEnterpriseModal()">×</button>
+        <div class="modal-header">
+          <div class="modal-title">企业入驻</div>
+          <div class="modal-subtitle">欢迎加入碳普惠平台</div>
+        </div>
+        <div style="text-align: center; margin-bottom: 20px;">
+          <div
+            style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #78350f; padding: 20px; border-radius: var(--radius-lg); margin-bottom: 15px;">
+            <div style="font-size: 48px; margin-bottom: 10px;">🏢</div>
+            <div style="font-size: 18px; font-weight: var(--font-bold);">合作共赢</div>
+          </div>
+          <div
+            style="background: var(--primary-50); padding: 20px; border-radius: var(--radius-lg); border: 1px solid var(--primary-100);">
+            <div style="margin-bottom: 15px;">
+              <div style="font-size: 14px; color: var(--neutral-600); margin-bottom: 5px;">联系电话</div>
+              <div style="font-size: 24px; font-weight: var(--font-bold); color: var(--primary-700);">123456</div>
+            </div>
+            <div>
+              <div style="font-size: 14px; color: var(--neutral-600); margin-bottom: 5px;">微信</div>
+              <div style="font-size: 24px; font-weight: var(--font-bold); color: var(--primary-700);">123456</div>
+            </div>
+          </div>
+        </div>
+        <button class="modal-btn" onclick="closeEnterpriseModal()">我知道了</button>
+      </div>
+    </div>
+
+    <!-- 登录弹窗 -->
+    <div class="modal-overlay" id="modalOverlay">
+      <div class="modal">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        <div class="modal-header">
+          <div class="modal-title">欢迎来到碳普惠</div>
+          <div class="modal-subtitle">登录后可保存您的积分</div>
+        </div>
+        <div class="modal-tabs">
+          <div class="modal-tab active" onclick="switchTab('login')">登录</div>
+          <div class="modal-tab" onclick="switchTab('register')">注册</div>
+        </div>
+        <form class="modal-form active" id="loginForm" onsubmit="handleLoginSubmit(event)">
+          <input type="text" class="form-input" id="loginAccount" placeholder="手机号或邮箱" required>
+          <input type="password" class="form-input" id="loginPassword" placeholder="密码" required>
+          <button type="submit" class="modal-btn">登录</button>
+        </form>
+        <form class="modal-form" id="registerForm" onsubmit="handleRegisterSubmit(event)">
+          <input type="text" class="form-input" id="registerAccount" placeholder="手机号或邮箱" required>
+          <input type="password" class="form-input" id="registerPassword" placeholder="设置密码" required>
+          <input type="password" class="form-input" id="registerConfirmPassword" placeholder="确认密码" required>
+          <button type="submit" class="modal-btn">注册</button>
+        </form>
+        <div class="modal-footer">
+          <span id="modalFooterText">还没有账号？</span>
+          <a href="#" onclick="switchTab('register')">立即注册</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <p>💡 测试数据24小时清除 | 依据《个人信息保护法》</p>
+    </div>
+
+    <script>
+      const chatBox = document.getElementById('chatBox');
+      const userInput = document.getElementById('userInput');
+
+      const honorBadges = [
+        { id: 'H001', name: '低碳新星', icon: '⭐', desc: '首次连续打卡7天' },
+        { id: 'H002', name: '绿色行者', icon: '🌟', desc: '累计打卡30天' },
+        { id: 'H003', name: '环保先锋', icon: '💫', desc: '累计打卡100天' },
+        { id: 'H004', name: '百事通', icon: '📚', desc: '累计答对100道题' },
+        { id: 'H005', name: '知识达人', icon: '🎓', desc: '连续30天每日答题全对' },
+        { id: 'H006', name: '碳普惠大使', icon: '👑', desc: '邀请3位好友注册' },
+        { id: 'H007', name: '年度之星', icon: '🏆', desc: '年度卓越贡献' },
+        { id: 'H008', name: '零碳公民', icon: '🌍', desc: '践行零碳生活' }
+      ];
+
+      let quizQuestions = [];
+      let quizIndex = 0;
+      let quizAnswers = [];
+      let quizTimer = null;
+      let quizTimeLeft = 30;
+      let quizEarnedPoints = 0;
+      let isPracticeMode = false;
+      let plateBeforePhoto = null;
+      let plateAfterPhoto = null;
+
+      document.querySelectorAll('.nav-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          tab.classList.add('active');
+          const tabId = tab.dataset.tab;
+          document.getElementById(tabId + '-tab').classList.add('active');
+        });
+      });
+
+      function goBack() {
+        window.location.href = 'index.html';
+      }
+
+      function showQuickActions() {
+        document.querySelector('[data-tab="checkin"]').click();
+      }
+
+      function updatePointsDisplay() {
+        const points = UserData.getPoints();
+        const headerPoints = document.getElementById('headerPoints');
+        const profilePoints = document.getElementById('profilePoints');
+        if (headerPoints) {
+          headerPoints.textContent = points;
+        }
+        if (profilePoints) {
+          profilePoints.textContent = points;
+        }
+      }
+
+      function addMsg(content, isUser = false) {
+        const div = document.createElement('div');
+        div.className = `msg ${isUser ? 'user' : 'ai'}`;
+        div.innerHTML = content.replace(/\n/g, '<br>');
+        chatBox.appendChild(div);
+        setTimeout(() => {
+          chatBox.scrollTop = chatBox.scrollHeight;
+        }, 100);
+      }
+
+      function addTypingIndicator() {
+        const div = document.createElement('div');
+        div.className = 'typing-indicator';
+        div.id = 'typingIndicator';
+        for (let i = 0; i < 3; i++) {
+          const dot = document.createElement('div');
+          dot.className = 'typing-dot';
+          div.appendChild(dot);
+        }
+        chatBox.appendChild(div);
+      }
+
+      function toggleAIChat() {
+        const panel = document.getElementById('aiChatPanel');
+        const ball = document.querySelector('.floating-ai-ball');
+        panel.classList.toggle('active');
+        if (panel.classList.contains('active')) {
+          ball.style.display = 'none';
+          setTimeout(() => document.getElementById('aiInput').focus(), 300);
+        } else {
+          ball.style.display = '';
+        }
+      }
+
+      function addAIMsg(content, isUser = false) {
+        const chatBox = document.getElementById('aiChatBox');
+        const div = document.createElement('div');
+        div.className = isUser ? 'user-msg' : 'ai-msg';
+
+        if (isUser) {
+          div.innerHTML = `<div class="ai-msg-content">${content.replace(/\n/g, '<br>')}</div>`;
+        } else {
+          div.innerHTML = `<div class="ai-avatar">💚</div><div class="ai-msg-content">${content.replace(/\n/g, '<br>')}</div>`;
+        }
+
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      function addAITypingIndicator() {
+        const chatBox = document.getElementById('aiChatBox');
+        const div = document.createElement('div');
+        div.className = 'ai-typing';
+        div.id = 'aiTypingIndicator';
+        div.innerHTML = `<div class="ai-avatar">💚</div><div class="ai-typing-indicator"><span></span><span></span><span></span></div>`;
+        chatBox.appendChild(div);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+
+      async function sendAIMsg() {
+        const input = document.getElementById('aiInput');
+        const msg = input.value.trim();
+        if (!msg) return;
+
+        addAIMsg(msg, true);
+        input.value = '';
+        addAITypingIndicator();
+
+        try {
+          let apiUrl;
+          if (window.location.hostname === 'localhost') {
+            apiUrl = 'http://localhost:5000/api/chat';
+          } else if (window.location.hostname.includes('netlify.app')) {
+            apiUrl = '/.netlify/functions/chat';
+          } else {
+            apiUrl = '/api/chat';
+          }
+
+          const res = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ message: msg })
+          });
+
+          const typingIndicator = document.getElementById('aiTypingIndicator');
+          if (typingIndicator) typingIndicator.remove();
+
+          const data = await res.json();
+          if (data.reply) {
+            addAIMsg(data.reply);
+          } else {
+            addAIMsg('⚠️ 暂时无法回答，请稍后再试');
+          }
+        } catch (e) {
+          const typingIndicator = document.getElementById('aiTypingIndicator');
+          if (typingIndicator) typingIndicator.remove();
+          addAIMsg('⚠️ 无法连接到服务，请检查网络');
+        }
+      }
+
+      function startQuiz() {
+        if (typeof getRandomQuestions === 'undefined') {
+          alert('请确保questions.js文件已正确加载');
+          return;
+        }
+
+        isPracticeMode = false;
+        quizQuestions = getRandomQuestions(5);
+        quizIndex = 0;
+        quizAnswers = [];
+        quizEarnedPoints = 0;
+
+        if (!isPracticeMode && UserData.hasAnsweredToday()) {
+          if (!confirm('您今日已答过题，再次答题不计分，确定要练习吗？')) return;
+          isPracticeMode = true;
+        }
+
+        document.getElementById('school-main').style.display = 'none';
+        document.getElementById('quiz-history').style.display = 'none';
+        document.getElementById('quiz-card').style.display = 'block';
+        showQuestion();
+      }
+
+      function showQuestion() {
+        if (quizIndex >= quizQuestions.length) {
+          showResult();
+          return;
+        }
+
+        const q = quizQuestions[quizIndex];
+        document.getElementById('quizNumber').textContent = `${quizIndex + 1}/${quizQuestions.length}`;
+        document.getElementById('quizPoints').textContent = `已获 ${quizEarnedPoints} 分`;
+        document.getElementById('quizQuestion').textContent = q.question;
+
+        const optionsDiv = document.getElementById('quizOptions');
+        optionsDiv.innerHTML = '';
+        q.options.forEach((opt, i) => {
+          const div = document.createElement('div');
+          div.className = 'quiz-option';
+          div.innerHTML = `<div class="quiz-option-circle">${['A', 'B', 'C', 'D'][i]}</div><span>${opt.substring(3)}</span>`;
+          div.onclick = () => selectAnswer(div, ['A', 'B', 'C', 'D'][i]);
+          optionsDiv.appendChild(div);
+        });
+
+        quizTimeLeft = 30;
+        startTimer();
+      }
+
+      function startTimer() {
+        clearInterval(quizTimer);
+        updateTimer();
+        quizTimer = setInterval(() => {
+          quizTimeLeft -= 0.1;
+          if (quizTimeLeft <= 0) {
+            clearInterval(quizTimer);
+            selectAnswer(null, null);
+          } else {
+            updateTimer();
+          }
+        }, 100);
+      }
+
+      function updateTimer() {
+        const progress = document.getElementById('timerProgress');
+        const percent = (quizTimeLeft / 30) * 100;
+        progress.style.width = percent + '%';
+        progress.className = 'timer-progress';
+        if (quizTimeLeft <= 5) progress.classList.add('danger');
+        else if (quizTimeLeft <= 10) progress.classList.add('warning');
+      }
+
+      function selectAnswer(div, answer) {
+        clearInterval(quizTimer);
+
+        const q = quizQuestions[quizIndex];
+        const isCorrect = answer === q.answer;
+
+        quizAnswers.push({
+          question: q.question,
+          userAnswer: answer,
+          correctAnswer: q.answer,
+          isCorrect: isCorrect,
+          explanation: q.explanation
+        });
+
+        document.querySelectorAll('.quiz-option').forEach(opt => {
+          opt.style.pointerEvents = 'none';
+          const circle = opt.querySelector('.quiz-option-circle');
+          if (circle.textContent === q.answer) {
+            opt.classList.add('correct');
+          } else if (circle.textContent === answer && !isCorrect) {
+            opt.classList.add('wrong');
+          }
+        });
+
+        if (div) div.classList.add('selected');
+
+        if (isCorrect && !isPracticeMode) {
+          quizEarnedPoints++;
+        }
+
+        setTimeout(() => {
+          quizIndex++;
+          showQuestion();
+        }, 500);
+      }
+
+      function showResult() {
+        document.getElementById('quiz-card').style.display = 'none';
+        document.getElementById('quiz-result').style.display = 'block';
+
+        const correctCount = quizAnswers.filter(a => a.isCorrect).length;
+        document.getElementById('resultIcon').textContent = correctCount >= 4 ? '🎉' : correctCount >= 2 ? '👍' : '💪';
+        document.getElementById('resultScore').textContent = `${correctCount}/${quizQuestions.length}`;
+
+        let bonusText = '';
+        if (!isPracticeMode) {
+          if (correctCount === 5) {
+            quizEarnedPoints += 2;
+            bonusText = '全对奖励 +2分！';
+          }
+
+          const consecutive = UserData.getConsecutiveDays() + 1;
+          if (consecutive === 7) {
+            quizEarnedPoints += 10;
+            bonusText += ' 连续7天奖励 +10分！';
+            checkHonors();
+          }
+          if (consecutive === 30) {
+            quizEarnedPoints += 50;
+            bonusText += ' 连续30天奖励 +50分！';
+            checkHonors();
+          }
+
+          if (quizEarnedPoints > 0) {
+            UserData.addPoints(Math.min(quizEarnedPoints, 7), '每日答题奖励');
+          }
+
+          UserData.saveTodayAnswer({
+            correctCount,
+            totalQuestions: quizQuestions.length,
+            pointsEarned: Math.min(quizEarnedPoints, 7),
+            isFirst: !UserData.hasAnsweredToday(),
+            answers: quizAnswers
+          });
+
+          updatePointsDisplay();
+        }
+
+        document.getElementById('resultText').textContent = isPracticeMode
+          ? `这是练习模式，继续加油！`
+          : `获得 ${Math.min(quizEarnedPoints, 7)} 积分，已连续答题 ${UserData.getConsecutiveDays()} 天`;
+
+        if (bonusText) {
+          document.getElementById('resultExtra').style.display = 'block';
+          document.getElementById('resultExtra').textContent = '🎁 ' + bonusText;
+        } else {
+          document.getElementById('resultExtra').style.display = 'none';
+        }
+
+        updateSchoolStats();
+      }
+
+      function showExplanation() {
+        const modal = document.getElementById('explanationModal');
+        const list = document.getElementById('explanationList');
+        list.innerHTML = '';
+
+        quizAnswers.forEach((a, i) => {
+          const div = document.createElement('div');
+          div.className = 'explanation-item' + (a.isCorrect ? '' : ' wrong');
+          div.innerHTML = `
+          <div class="explanation-question">${i + 1}. ${a.question}</div>
+          <div class="explanation-answer">正确答案: ${a.correctAnswer} ${a.isCorrect ? '✓' : '(你选了' + (a.userAnswer || '超时') + ')'}</div>
+          <div class="explanation-text">${a.explanation}</div>
+        `;
+          list.appendChild(div);
+        });
+
+        modal.classList.add('active');
+      }
+
+      function closeExplanation() {
+        document.getElementById('explanationModal').classList.remove('active');
+      }
+
+      function practiceQuiz() {
+        isPracticeMode = true;
+        quizQuestions = getRandomQuestions(5);
+        quizIndex = 0;
+        quizAnswers = [];
+        quizEarnedPoints = 0;
+        document.getElementById('quiz-result').style.display = 'none';
+        document.getElementById('quiz-card').style.display = 'block';
+        showQuestion();
+      }
+
+      function backToSchool() {
+        clearInterval(quizTimer);
+        document.getElementById('quiz-card').style.display = 'none';
+        document.getElementById('quiz-result').style.display = 'none';
+        document.getElementById('quiz-history').style.display = 'none';
+        document.getElementById('school-main').style.display = 'block';
+        updateSchoolStats();
+      }
+
+      function showQuizHistory() {
+        document.getElementById('school-main').style.display = 'none';
+        document.getElementById('quiz-history').style.display = 'block';
+
+        const dailyAnswers = UserData.getData('dailyAnswers') || {};
+        const dates = Object.keys(dailyAnswers).sort().reverse();
+        const list = document.getElementById('historyList');
+        list.innerHTML = '';
+
+        if (dates.length === 0) {
+          list.innerHTML = '<p style="text-align:center; color: var(--neutral-500);">暂无答题记录</p>';
+          return;
+        }
+
+        dates.slice(0, 30).forEach(date => {
+          const day = dailyAnswers[date];
+          const item = document.createElement('div');
+          item.className = 'history-item';
+          item.innerHTML = `
+          <div class="history-info">
+            <span class="history-icon">📝</span>
+            <div>
+              <div class="history-text">${date}</div>
+              <div class="history-time">答对 ${day.correctCount || 0}/${day.totalQuestions || 0} 题</div>
+            </div>
+          </div>
+          <span class="history-points">+${day.pointsEarned || 0}</span>
+        `;
+          list.appendChild(item);
+        });
+      }
+
+      function updateSchoolStats() {
+        const hasAnswered = UserData.hasAnsweredToday();
+        document.getElementById('quizStatus').textContent = hasAnswered ? '已完成 ✓' : '未答题';
+        document.getElementById('quizConsecutive').textContent = UserData.getConsecutiveDays();
+        document.getElementById('quizTotal').textContent = UserData.getTotalCorrectAnswers();
+        document.getElementById('startQuizBtn').querySelector('span:last-child').textContent = hasAnswered ? '再来练习' : '开始今日答题';
+      }
+
+      function showQuizRules() {
+        document.getElementById('rulesModal').classList.add('active');
+      }
+
+      function closeRulesModal() {
+        document.getElementById('rulesModal').classList.remove('active');
+      }
+
+      function showLeaderboard() {
+        const leaderboard = [
+          { name: '环保达人', score: 350 },
+          { name: '低碳先锋', score: 280 },
+          { name: '绿色使者', score: 245 },
+          { name: '节能小能手', score: 210 },
+          { name: '地球卫士', score: 195 },
+          { name: '碳减排者', score: 180 },
+          { name: '绿色出行', score: 165 },
+          { name: '光盘达人', score: 150 },
+          { name: '垃圾分类', score: 135 },
+          { name: '新手上路', score: 120 }
+        ];
+
+        const container = document.getElementById('leaderboard');
+        container.innerHTML = '';
+
+        leaderboard.forEach((user, i) => {
+          const item = document.createElement('div');
+          item.className = 'leaderboard-item';
+          let rankClass = 'normal';
+          if (i === 0) rankClass = 'gold';
+          else if (i === 1) rankClass = 'silver';
+          else if (i === 2) rankClass = 'bronze';
+
+          item.innerHTML = `
+          <div class="leaderboard-rank ${rankClass}">${i + 1}</div>
+          <div class="leaderboard-name">${user.name}</div>
+          <div class="leaderboard-score">${user.score}分</div>
+        `;
+          container.appendChild(item);
+        });
+      }
+
+      let walkTrackingInterval = null;
+      let walkStartTime = null;
+      let walkDistance = 0;
+      let isWalkPaused = false;
+
+      let bikeTrackingInterval = null;
+      let bikeStartTime = null;
+      let bikeDistance = 0;
+      let isBikePaused = false;
+
+      function selectWalkMethod(method) {
+        if (method === 'import') {
+          document.getElementById('walkImportModal').classList.add('active');
+        } else {
+          startWalkTracking();
+        }
+      }
+
+      function closeWalkImportModal() {
+        document.getElementById('walkImportModal').classList.remove('active');
+      }
+
+      function closeWalkTrackModal() {
+        if (walkTrackingInterval) {
+          clearInterval(walkTrackingInterval);
+          walkTrackingInterval = null;
+        }
+        document.getElementById('walkTrackModal').classList.remove('active');
+      }
+
+      function selectBikeMethod(method) {
+        if (method === 'import') {
+          document.getElementById('bikeImportModal').classList.add('active');
+        } else {
+          startBikeTracking();
+        }
+      }
+
+      function closeBikeImportModal() {
+        document.getElementById('bikeImportModal').classList.remove('active');
+      }
+
+      function closeBikeTrackModal() {
+        if (bikeTrackingInterval) {
+          clearInterval(bikeTrackingInterval);
+          bikeTrackingInterval = null;
+        }
+        document.getElementById('bikeTrackModal').classList.remove('active');
+      }
+
+      function importFromAlipay(type) {
+        const mockSteps = Math.floor(Math.random() * 5000) + 3000;
+        if (confirm(`检测到支付宝运动步数：${mockSteps}步，是否导入？`)) {
+          const km = mockSteps / 1300;
+          submitWalkData(km, mockSteps);
+        }
+      }
+
+      function importFromWechat(type) {
+        const mockSteps = Math.floor(Math.random() * 5000) + 3000;
+        if (confirm(`检测到微信运动步数：${mockSteps}步，是否导入？`)) {
+          const km = mockSteps / 1300;
+          submitWalkData(km, mockSteps);
+        }
+      }
+
+      function importFromHello(type) {
+        const mockKm = (Math.random() * 5 + 1).toFixed(1);
+        const mockMinutes = Math.floor(Math.random() * 30) + 10;
+        if (confirm(`检测到哈啰骑行：${mockKm}公里，用时${mockMinutes}分钟，是否导入？`)) {
+          submitBikeData(parseFloat(mockKm), mockMinutes);
+        }
+      }
+
+      function importFromMeituan(type) {
+        const mockKm = (Math.random() * 5 + 1).toFixed(1);
+        const mockMinutes = Math.floor(Math.random() * 30) + 10;
+        if (confirm(`检测到美团骑行：${mockKm}公里，用时${mockMinutes}分钟，是否导入？`)) {
+          submitBikeData(parseFloat(mockKm), mockMinutes);
+        }
+      }
+
+
+
+      function submitWalkData(km, steps) {
+        const todayPoints = parseInt(document.getElementById('walkToday').textContent);
+        if (todayPoints >= 10) {
+          alert('今日步行积分已达上限10分，明天继续加油！');
+          closeWalkImportModal();
+          return;
+        }
+
+        let effectiveKm = km;
+        if (km < 0.8) {
+          alert('距离不足0.8公里，不计算积分');
+          return;
+        }
+        effectiveKm = Math.ceil(km);
+
+        let points = effectiveKm * 2;
+        points = Math.min(points, 10 - todayPoints);
+
+        UserData.addWalkCheckIn(km, points);
+
+        document.getElementById('walkToday').textContent = todayPoints + points;
+        updateTotalStats();
+
+        alert(`导入成功！${steps ? steps + '步，' : ''}约${km.toFixed(2)}公里，获得${points}积分`);
+        closeWalkImportModal();
+        updatePointsDisplay();
+        checkHonors();
+      }
+
+      function submitBikeData(km, minutes) {
+        const speed = (km / (minutes / 60)).toFixed(1);
+
+        if (speed < 15 || speed > 35) {
+          alert(`速度 ${speed}km/h，骑行速度应在15-35km/h之间`);
+          return;
+        }
+
+        const todayPoints = parseInt(document.getElementById('bikeToday').textContent);
+        if (todayPoints >= 15) {
+          alert('今日骑行积分已达上限15分，明天继续加油！');
+          closeBikeImportModal();
+          return;
+        }
+
+        let effectiveKm = Math.floor(km);
+        if (effectiveKm < 1) {
+          alert('距离不足1公里，不计算积分');
+          return;
+        }
+
+        let points = effectiveKm * 1;
+        points = Math.min(points, 15 - todayPoints);
+
+        UserData.addBikeCheckIn(km, points);
+
+        document.getElementById('bikeToday').textContent = todayPoints + points;
+        updateTotalStats();
+
+        alert(`导入成功！速度${speed}km/h，约${km.toFixed(2)}公里，获得${points}积分`);
+        closeBikeImportModal();
+        updatePointsDisplay();
+        checkHonors();
+      }
+
+      function startWalkTracking() {
+        document.getElementById('walkTrackModal').classList.add('active');
+        document.getElementById('walkFaceArea').style.display = 'block';
+        document.getElementById('walkTrackArea').style.display = 'none';
+
+        setTimeout(() => {
+          if (confirm('人脸识别通过！开始运动吧')) {
+            document.getElementById('walkFaceArea').style.display = 'none';
+            document.getElementById('walkTrackArea').style.display = 'block';
+
+            walkStartTime = Date.now();
+            walkDistance = 0;
+            isWalkPaused = false;
+
+            walkTrackingInterval = setInterval(updateWalkTracking, 1000);
+          } else {
+            closeWalkTrackModal();
+          }
+        }, 2000);
+      }
+
+      function updateWalkTracking() {
+        if (isWalkPaused) return;
+
+        const elapsed = Math.floor((Date.now() - walkStartTime) / 1000);
+        const minutes = Math.floor(elapsed / 60);
+        const seconds = elapsed % 60;
+
+        walkDistance += (Math.random() * 0.001 + 0.002);
+
+        const hours = elapsed / 3600;
+        const speed = hours > 0 ? walkDistance / hours : 0;
+
+        const paceMinutes = hours > 0 ? Math.floor(60 / speed) : 0;
+        const paceSeconds = hours > 0 ? Math.floor((60 / speed - paceMinutes) * 60) : 0;
+
+        document.getElementById('walkTrackDistance').textContent = walkDistance.toFixed(2);
+        document.getElementById('walkTrackTime').textContent =
+          `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        document.getElementById('walkTrackPace').textContent = `${paceMinutes}'${String(paceSeconds).padStart(2, '0')}"`;
+
+        const points = Math.floor(walkDistance) * 2;
+        document.getElementById('walkTrackPoints').textContent = Math.min(points, 10);
+      }
+
+      function toggleWalkTracking() {
+        isWalkPaused = !isWalkPaused;
+        const btn = document.getElementById('walkTrackBtn');
+        if (isWalkPaused) {
+          btn.textContent = '继续';
+          btn.classList.remove('pause');
+          btn.classList.add('resume');
+        } else {
+          btn.textContent = '暂停';
+          btn.classList.remove('resume');
+          btn.classList.add('pause');
+        }
+      }
+
+      function stopWalkTracking() {
+        if (walkTrackingInterval) {
+          clearInterval(walkTrackingInterval);
+          walkTrackingInterval = null;
+        }
+
+        const km = walkDistance;
+        if (km < 0.1) {
+          alert('运动距离太短了');
+          closeWalkTrackModal();
+          return;
+        }
+
+        const todayPoints = parseInt(document.getElementById('walkToday').textContent);
+        if (todayPoints >= 10) {
+          alert('今日步行积分已达上限');
+          closeWalkTrackModal();
+          return;
+        }
+
+        let effectiveKm = km;
+        if (km >= 0.8) {
+          effectiveKm = Math.ceil(km);
+        } else {
+          alert('距离不足0.8公里，不计算积分');
+          closeWalkTrackModal();
+          return;
+        }
+
+        let points = effectiveKm * 2;
+        points = Math.min(points, 10 - todayPoints);
+
+        UserData.addWalkCheckIn(km, points);
+
+        document.getElementById('walkToday').textContent = todayPoints + points;
+        updateTotalStats();
+
+        alert(`运动结束！距离${km.toFixed(2)}公里，获得${points}积分`);
+        closeWalkTrackModal();
+        updatePointsDisplay();
+        checkHonors();
+      }
+
+      function startBikeTracking() {
+        document.getElementById('bikeTrackModal').classList.add('active');
+        document.getElementById('bikeFaceArea').style.display = 'block';
+        document.getElementById('bikeTrackArea').style.display = 'none';
+
+        setTimeout(() => {
+          if (confirm('人脸识别通过！开始骑行吧')) {
+            document.getElementById('bikeFaceArea').style.display = 'none';
+            document.getElementById('bikeTrackArea').style.display = 'block';
+
+            bikeStartTime = Date.now();
+            bikeDistance = 0;
+            isBikePaused = false;
+
+            bikeTrackingInterval = setInterval(updateBikeTracking, 1000);
+          } else {
+            closeBikeTrackModal();
+          }
+        }, 2000);
+      }
+
+      function updateBikeTracking() {
+        if (isBikePaused) return;
+
+        const elapsed = Math.floor((Date.now() - bikeStartTime) / 1000);
+        const minutes = Math.floor(elapsed / 60);
+        const seconds = elapsed % 60;
+
+        bikeDistance += (Math.random() * 0.004 + 0.008);
+
+        const hours = elapsed / 3600;
+        const speed = hours > 0 ? bikeDistance / hours : 0;
+
+        document.getElementById('bikeTrackDistance').textContent = bikeDistance.toFixed(2);
+        document.getElementById('bikeTrackTime').textContent =
+          `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+        document.getElementById('bikeTrackPace').textContent = speed.toFixed(1) + 'km/h';
+
+        const points = Math.floor(bikeDistance);
+        document.getElementById('bikeTrackPoints').textContent = Math.min(points, 15);
+      }
+
+      function toggleBikeTracking() {
+        isBikePaused = !isBikePaused;
+        const btn = document.getElementById('bikeTrackBtn');
+        if (isBikePaused) {
+          btn.textContent = '继续';
+          btn.classList.remove('pause');
+          btn.classList.add('resume');
+        } else {
+          btn.classList.remove('resume');
+          btn.classList.add('pause');
+          btn.textContent = '暂停';
+        }
+      }
+
+      function stopBikeTracking() {
+        if (bikeTrackingInterval) {
+          clearInterval(bikeTrackingInterval);
+          bikeTrackingInterval = null;
+        }
+
+        const km = bikeDistance;
+        if (km < 0.1) {
+          alert('骑行距离太短了');
+          closeBikeTrackModal();
+          return;
+        }
+
+        const elapsed = (Date.now() - bikeStartTime) / 1000 / 60;
+        const speed = (km / (elapsed / 60)).toFixed(1);
+
+        if (speed < 15 || speed > 35) {
+          alert(`骑行速度${speed}km/h，不在有效范围内`);
+          closeBikeTrackModal();
+          return;
+        }
+
+        const todayPoints = parseInt(document.getElementById('bikeToday').textContent);
+        if (todayPoints >= 15) {
+          alert('今日骑行积分已达上限');
+          closeBikeTrackModal();
+          return;
+        }
+
+        let effectiveKm = Math.floor(km);
+        if (effectiveKm < 1) {
+          alert('距离不足1公里，不计算积分');
+          closeBikeTrackModal();
+          return;
+        }
+
+        let points = effectiveKm * 1;
+        points = Math.min(points, 15 - todayPoints);
+
+        UserData.addBikeCheckIn(km, points);
+
+        document.getElementById('bikeToday').textContent = todayPoints + points;
+        updateTotalStats();
+
+        alert(`骑行结束！距离${km.toFixed(2)}公里，速度${speed}km/h，获得${points}积分`);
+        closeBikeTrackModal();
+        updatePointsDisplay();
+        checkHonors();
+      }
+
+      function updateTotalStats() {
+        const walkCheckIns = UserData.getWalkCheckIns();
+        const bikeCheckIns = UserData.getBikeCheckIns();
+        const today = new Date().toDateString();
+
+        let walkKm = 0;
+        let bikeKm = 0;
+
+        walkCheckIns.forEach(c => {
+          if (new Date(c.date).toDateString() === today) {
+            walkKm += c.distance;
+          }
+        });
+
+        bikeCheckIns.forEach(c => {
+          if (new Date(c.date).toDateString() === today) {
+            bikeKm += c.distance;
+          }
+        });
+
+        document.getElementById('totalWalkDistance').textContent = walkKm.toFixed(1);
+        document.getElementById('totalBikeDistance').textContent = bikeKm.toFixed(1);
+
+        const carbon = (walkKm * 200 + bikeKm * 150).toFixed(0);
+        document.getElementById('totalCarbon').textContent = carbon;
+      }
+
+      function handlePhoto(input, type) {
+        const file = input.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const dataUrl = e.target.result;
+
+          if (type === 'before') {
+            plateBeforePhoto = dataUrl;
+            document.getElementById('beforePreview').src = dataUrl;
+            document.getElementById('beforePreview').classList.add('show');
+            document.getElementById('beforePhotoBox').classList.add('filled');
+          } else {
+            plateAfterPhoto = dataUrl;
+            document.getElementById('afterPreview').src = dataUrl;
+            document.getElementById('afterPreview').classList.add('show');
+            document.getElementById('afterPhotoBox').classList.add('filled');
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      document.getElementById('plateForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        if (!plateBeforePhoto || !plateAfterPhoto) {
+          alert('请先上传饭前和饭后两张照片');
+          return;
+        }
+
+        const result = UserData.addPlateCheckIn(plateBeforePhoto, plateAfterPhoto);
+
+        if (result.success) {
+          alert(result.message);
+          updatePlateDisplay();
+          updatePointsDisplay();
+          checkHonors();
+
+          plateBeforePhoto = null;
+          plateAfterPhoto = null;
+          document.getElementById('beforePreview').classList.remove('show');
+          document.getElementById('afterPreview').classList.remove('show');
+          document.getElementById('beforePhotoBox').classList.remove('filled');
+          document.getElementById('afterPhotoBox').classList.remove('filled');
+          this.reset();
+        } else {
+          alert(result.message);
+        }
+      });
+
+      function updatePlateDisplay() {
+        const checkIns = UserData.getPlateCheckIns();
+        const today = new Date().toDateString();
+        const todayCount = checkIns.filter(c =>
+          new Date(c.date).toDateString() === today
+        ).length;
+
+        document.getElementById('plateToday').textContent = todayCount + '/2';
+
+        const streak = UserData.getPlateStreak();
+        document.getElementById('plateStreak').textContent = streak + '天';
+
+        if (streak >= 7) {
+          document.getElementById('streakBadge').style.display = 'inline-flex';
+        }
+      }
+
+      function renderHonors() {
+        const grid = document.getElementById('honorGrid');
+        grid.innerHTML = '';
+
+        const userHonors = UserData.getHonors();
+        document.getElementById('honorCount').textContent = userHonors.length + '/8';
+        document.getElementById('profileHonors').textContent = userHonors.length;
+
+        honorBadges.forEach(badge => {
+          const userHonor = userHonors.find(h => h.id === badge.id);
+          const div = document.createElement('div');
+          div.className = 'honor-card' + (userHonor ? '' : ' locked');
+          div.innerHTML = `
+          <div class="honor-icon">${userHonor ? badge.icon : '🔒'}</div>
+          <div class="honor-name">${badge.name}</div>
+          <div class="honor-date">${userHonor ? new Date(userHonor.date).toLocaleDateString() : badge.desc}</div>
+        `;
+          if (userHonor) {
+            div.onclick = () => showHonorDetail(badge, userHonor);
+          }
+          grid.appendChild(div);
+        });
+      }
+
+      function showHonorDetail(badge, userHonor) {
+        document.getElementById('honorDetailIcon').textContent = badge.icon;
+        document.getElementById('honorDetailName').textContent = badge.name;
+        document.getElementById('honorDetailDesc').textContent = badge.desc;
+        document.getElementById('honorDetailDate').textContent = '获得时间: ' + new Date(userHonor.date).toLocaleDateString();
+        document.getElementById('honorDetailModal').classList.add('active');
+      }
+
+      function closeHonorDetail() {
+        document.getElementById('honorDetailModal').classList.remove('active');
+      }
+
+      let pendingHonor = null;
+
+      function showNewHonor(badge) {
+        pendingHonor = badge;
+        document.getElementById('newHonorIcon').textContent = badge.icon;
+        document.getElementById('newHonorName').textContent = badge.name;
+        document.getElementById('newHonorModal').classList.add('active');
+      }
+
+      function viewHonor() {
+        closeNewHonor();
+        document.querySelector('[data-tab="honor"]').click();
+      }
+
+      function closeNewHonor() {
+        document.getElementById('newHonorModal').classList.remove('active');
+        pendingHonor = null;
+      }
+
+      function checkHonors() {
+        const userHonors = UserData.getHonors();
+        const consecutive = UserData.getConsecutiveDays();
+        const totalCorrect = UserData.getTotalCorrectAnswers();
+        const plateStreak = UserData.getPlateStreak();
+        const totalDays = consecutive + plateStreak;
+
+        if (consecutive >= 7 && !userHonors.find(h => h.id === 'H001')) {
+          if (UserData.addHonor('H001', '低碳新星')) {
+            showNewHonor(honorBadges.find(b => b.id === 'H001'));
+          }
+        }
+
+        if (totalDays >= 30 && !userHonors.find(h => h.id === 'H002')) {
+          if (UserData.addHonor('H002', '绿色行者')) {
+            showNewHonor(honorBadges.find(b => b.id === 'H002'));
+          }
+        }
+
+        if (totalDays >= 100 && !userHonors.find(h => h.id === 'H003')) {
+          if (UserData.addHonor('H003', '环保先锋')) {
+            setTimeout(() => showNewHonor(honorBadges.find(b => b.id === 'H003')), 2000);
+          }
+        }
+
+        if (totalCorrect >= 100 && !userHonors.find(h => h.id === 'H004')) {
+          if (UserData.addHonor('H004', '百事通')) {
+            setTimeout(() => showNewHonor(honorBadges.find(b => b.id === 'H004')), 2000);
+          }
+        }
+
+        if (consecutive >= 30 && !userHonors.find(h => h.id === 'H005')) {
+          const dailyAnswers = UserData.getData('dailyAnswers') || {};
+          const dates = Object.keys(dailyAnswers).sort().reverse().slice(0, 30);
+          const allCorrect = dates.every(d => (dailyAnswers[d]?.correctCount || 0) >= 5);
+          if (allCorrect && UserData.addHonor('H005', '知识达人')) {
+            setTimeout(() => showNewHonor(honorBadges.find(b => b.id === 'H005')), 2000);
+          }
+        }
+
+        renderHonors();
+      }
+
+      function renderPointsHistory() {
+        const history = UserData.getPointsHistory();
+        const container = document.getElementById('pointsHistory');
+        if (!container) return;
+        container.innerHTML = '';
+
+        if (history.length === 0) {
+          container.innerHTML = '<p style="text-align:center; color: var(--neutral-500);">暂无积分记录</p>';
+          return;
+        }
+
+        history.slice(0, 50).forEach(item => {
+          const div = document.createElement('div');
+          div.className = 'history-item';
+          div.innerHTML = `
+          <div class="history-info">
+            <span class="history-icon">${item.points > 0 ? '📈' : '📉'}</span>
+            <div>
+              <div class="history-text">${item.reason}</div>
+              <div class="history-time">${new Date(item.date).toLocaleString()}</div>
+            </div>
+          </div>
+          <span class="history-points" style="color: ${item.points > 0 ? 'var(--primary-600)' : '#ef4444'};">
+            ${item.points > 0 ? '+' : ''}${item.points}
+          </span>
+        `;
+          container.appendChild(div);
+        });
+      }
+
+      function handleLogin() {
+        const loginBtn = document.getElementById('loginBtn');
+        const isLoggedIn = loginBtn.classList.contains('logged-in');
+
+        if (isLoggedIn) {
+          if (confirm('确定要退出登录吗？')) {
+            loginBtn.classList.remove('logged-in');
+            loginBtn.textContent = '登录';
+            localStorage.removeItem('isLoggedIn');
+            localStorage.removeItem('userInfo');
+            localStorage.removeItem('currentUser');
+          }
+        } else {
+          document.getElementById('modalOverlay').classList.add('active');
+        }
+      }
+
+      function closeModal() {
+        document.getElementById('modalOverlay').classList.remove('active');
+        document.getElementById('loginForm').reset();
+        document.getElementById('registerForm').reset();
+      }
+
+      function switchTab(tab) {
+        const loginTab = document.querySelector('.modal-tab:first-child');
+        const registerTab = document.querySelector('.modal-tab:last-child');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const modalFooterText = document.getElementById('modalFooterText');
+        const modalFooterLink = document.querySelector('.modal-footer a');
+
+        if (tab === 'login') {
+          loginTab.classList.add('active');
+          registerTab.classList.remove('active');
+          loginForm.classList.add('active');
+          registerForm.classList.remove('active');
+          modalFooterText.textContent = '还没有账号？';
+          modalFooterLink.textContent = '立即注册';
+          modalFooterLink.setAttribute('onclick', "switchTab('login')");
+        } else {
+          registerTab.classList.add('active');
+          loginTab.classList.remove('active');
+          registerForm.classList.add('active');
+          loginForm.classList.remove('active');
+          modalFooterText.textContent = '已有账号？';
+          modalFooterLink.textContent = '立即登录';
+          modalFooterLink.setAttribute('onclick', "switchTab('login')");
+        }
+      }
+
+      function handleLoginSubmit(event) {
+        event.preventDefault();
+        const account = document.getElementById('loginAccount').value;
+        const password = document.getElementById('loginPassword').value;
+
+        const users = JSON.parse(localStorage.getItem('users') || '{}');
+
+        if (users[account] && users[account].password === password) {
+          const loginBtn = document.getElementById('loginBtn');
+          loginBtn.classList.add('logged-in');
+          loginBtn.textContent = users[account].username || account;
+          localStorage.setItem('isLoggedIn', account);
+          localStorage.setItem('userInfo', JSON.stringify(users[account]));
+          localStorage.setItem('currentUser', JSON.stringify({ id: account, username: users[account].username || account }));
+
+          closeModal();
+          initPage();
+        } else {
+          alert('账号或密码错误，请重试');
+        }
+      }
+
+      function handleRegisterSubmit(event) {
+        event.preventDefault();
+        const account = document.getElementById('registerAccount').value;
+        const password = document.getElementById('registerPassword').value;
+        const confirmPassword = document.getElementById('registerConfirmPassword').value;
+
+        if (password !== confirmPassword) {
+          alert('两次输入的密码不一致，请重试');
+          return;
+        }
+
+        if (password.length < 6) {
+          alert('密码长度不能少于6位');
+          return;
+        }
+
+        const users = JSON.parse(localStorage.getItem('users') || '{}');
+
+        if (users[account]) {
+          alert('该账号已存在，请直接登录');
+          return;
+        }
+
+        users[account] = {
+          account: account,
+          password: password,
+          username: account.split('@')[0].substring(0, 8),
+          createdAt: new Date().toISOString()
+        };
+
+        localStorage.setItem('users', JSON.stringify(users));
+        alert('注册成功！请登录');
+        switchTab('login');
+      }
+
+      function checkLoginStatus() {
+        const savedAccount = localStorage.getItem('isLoggedIn');
+        const loginBtn = document.getElementById('loginBtn');
+
+        if (savedAccount) {
+          const userInfo = JSON.parse(localStorage.getItem('userInfo') || '{}');
+          loginBtn.classList.add('logged-in');
+          loginBtn.textContent = userInfo.username || savedAccount;
+          localStorage.setItem('currentUser', JSON.stringify({ id: savedAccount, username: userInfo.username || savedAccount }));
+        } else {
+          localStorage.setItem('currentUser', JSON.stringify({ id: 'guest', username: '游客' }));
+        }
+      }
+
+      function showEnterpriseModal() {
+        document.getElementById('enterpriseModal').classList.add('active');
+      }
+
+      function closeEnterpriseModal() {
+        document.getElementById('enterpriseModal').classList.remove('active');
+      }
+
+      let currentPostPhoto = null;
+      let currentViewingPostId = null;
+
+      function getForumPosts() {
+        const posts = localStorage.getItem('forumPosts');
+        return posts ? JSON.parse(posts) : [];
+      }
+
+      function saveForumPosts(posts) {
+        localStorage.setItem('forumPosts', JSON.stringify(posts));
+      }
+
+      function getCurrentUser() {
+        const user = localStorage.getItem('currentUser');
+        return user ? JSON.parse(user) : { id: 'guest', username: '游客' };
+      }
+
+      function formatTime(timestamp) {
+        const now = new Date();
+        const postTime = new Date(timestamp);
+        const diff = now - postTime;
+        const minutes = Math.floor(diff / 60000);
+        const hours = Math.floor(diff / 3600000);
+        const days = Math.floor(diff / 86400000);
+
+        if (minutes < 1) return '刚刚';
+        if (minutes < 60) return `${minutes}分钟前`;
+        if (hours < 24) return `${hours}小时前`;
+        if (days < 7) return `${days}天前`;
+        return postTime.toLocaleDateString();
+      }
+
+      function openCreatePostModal() {
+        document.getElementById('createPostModal').classList.add('active');
+        document.getElementById('postContent').value = '';
+        currentPostPhoto = null;
+        const preview = document.getElementById('postPhotoPreview');
+        preview.src = '';
+        preview.classList.remove('show');
+        document.querySelector('.post-photo-upload').classList.remove('has-photo');
+      }
+
+      function closeCreatePostModal() {
+        document.getElementById('createPostModal').classList.remove('active');
+      }
+
+      function closeCommentModal() {
+        document.getElementById('commentModal').classList.remove('active');
+        currentViewingPostId = null;
+      }
+
+      function handlePostPhoto(input) {
+        const file = input.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function (e) {
+            currentPostPhoto = e.target.result;
+            const preview = document.getElementById('postPhotoPreview');
+            preview.src = currentPostPhoto;
+            preview.classList.add('show');
+            document.querySelector('.post-photo-upload').classList.add('has-photo');
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+
+      function submitPost() {
+        const content = document.getElementById('postContent').value.trim();
+        if (!content && !currentPostPhoto) {
+          alert('请添加内容或照片！');
+          return;
+        }
+
+        const user = getCurrentUser();
+        const posts = getForumPosts();
+        const newPost = {
+          id: Date.now().toString(),
+          author: user.username,
+          authorId: user.id,
+          content: content,
+          image: currentPostPhoto,
+          likes: 0,
+          likedBy: [],
+          comments: [],
+          createdAt: new Date().toISOString()
+        };
+
+        posts.unshift(newPost);
+        saveForumPosts(posts);
+        closeCreatePostModal();
+        renderForumPosts();
+        updateForumStats();
+      }
+
+      function toggleLike(postId) {
+        const posts = getForumPosts();
+        const postIndex = posts.findIndex(p => p.id === postId);
+        if (postIndex === -1) return;
+
+        const user = getCurrentUser();
+        const post = posts[postIndex];
+        const likeIndex = post.likedBy.indexOf(user.id);
+
+        if (likeIndex === -1) {
+          post.likes++;
+          post.likedBy.push(user.id);
+
+          if (post.likes >= 5 && !post.rewarded) {
+            post.rewarded = true;
+            UserData.addPoints(2, '绿色贴吧-帖子获5赞');
+            showRewardNotification('🎉 帖子获得5个赞！+2碳积分');
+          }
+        } else {
+          post.likes--;
+          post.likedBy.splice(likeIndex, 1);
+        }
+
+        posts[postIndex] = post;
+        saveForumPosts(posts);
+        renderForumPosts();
+        updateForumStats();
+        updatePointsDisplay();
+      }
+
+      function openPostDetail(postId) {
+        currentViewingPostId = postId;
+        const posts = getForumPosts();
+        const post = posts.find(p => p.id === postId);
+        if (!post) return;
+
+        const modalBody = document.getElementById('commentModalBody');
+        modalBody.innerHTML = `
+        <div class="post-detail">
+          <div class="post-header">
+            <div class="post-avatar">🌱</div>
+            <div class="post-info">
+              <div class="post-author">${post.author}</div>
+              <div class="post-time">${formatTime(post.createdAt)}</div>
+            </div>
+          </div>
+          <div class="post-content">${post.content}</div>
+          ${post.image ? `<img src="${post.image}" class="post-image" style="width:100%;max-height:250px;object-fit:cover;border-radius:12px;margin-bottom:12px;">` : ''}
+          <div class="post-actions">
+            <button class="post-action-btn ${post.likedBy.includes(getCurrentUser().id) ? 'liked' : ''}" onclick="toggleLike('${post.id}')">
+              <span class="action-icon">❤️</span>
+              <span class="action-count">${post.likes}</span>
+            </button>
+            <button class="post-action-btn">
+              <span class="action-icon">💬</span>
+              <span class="action-count">${post.comments.length}</span>
+            </button>
+          </div>
+          <div class="comment-section">
+            <div class="comment-input-area">
+              <input type="text" class="comment-input" placeholder="发表评论..." id="commentInput" onkeypress="if(event.keyCode==13)submitComment()">
+              <button class="comment-submit" onclick="submitComment()">发送</button>
+            </div>
+            <div class="comment-list" id="commentList">
+              ${post.comments.map(c => `
+                <div class="comment-item">
+                  <div class="comment-avatar">💚</div>
+                  <div class="comment-content">
+                    <div class="comment-author">${c.author}</div>
+                    <div class="comment-text">${c.content}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+
+        document.getElementById('commentModal').classList.add('active');
+      }
+
+      function submitComment() {
+        const input = document.getElementById('commentInput');
+        const content = input.value.trim();
+        if (!content) return;
+        if (!currentViewingPostId) return;
+
+        const user = getCurrentUser();
+        const posts = getForumPosts();
+        const postIndex = posts.findIndex(p => p.id === currentViewingPostId);
+        if (postIndex === -1) return;
+
+        const comment = {
+          id: Date.now().toString(),
+          author: user.username,
+          content: content,
+          createdAt: new Date().toISOString()
+        };
+
+        posts[postIndex].comments.push(comment);
+        saveForumPosts(posts);
+
+        const today = new Date().toDateString();
+        const lastCommentDate = localStorage.getItem('lastCommentRewardDate');
+        const todayCommentScore = parseFloat(localStorage.getItem('todayCommentScore') || '0');
+
+        if (lastCommentDate !== today) {
+          localStorage.setItem('lastCommentRewardDate', today);
+          localStorage.setItem('todayCommentScore', '0.5');
+          UserData.addPoints(0.5, '绿色贴吧-评论');
+          showRewardNotification('💬 有效评论！+0.5碳积分');
+        } else if (todayCommentScore < 1) {
+          localStorage.setItem('todayCommentScore', (todayCommentScore + 0.5).toString());
+          UserData.addPoints(0.5, '绿色贴吧-评论');
+          showRewardNotification('💬 有效评论！+0.5碳积分');
+        }
+
+        input.value = '';
+        openPostDetail(currentViewingPostId);
+        updateForumStats();
+        updatePointsDisplay();
+      }
+
+      function renderForumPosts() {
+        const posts = getForumPosts();
+        const container = document.getElementById('forumPosts');
+
+        if (posts.length === 0) {
+          container.innerHTML = `
+          <div class="empty-posts">
+            <div class="empty-posts-icon">🌱</div>
+            <div class="empty-posts-text">还没有帖子，快来发布第一条绿色实况吧！</div>
+          </div>
+        `;
+          return;
+        }
+
+        const user = getCurrentUser();
+        container.innerHTML = posts.map(post => `
+        <div class="forum-post" onclick="openPostDetail('${post.id}')">
+          <div class="post-header">
+            <div class="post-avatar">🌱</div>
+            <div class="post-info">
+              <div class="post-author">${post.author}</div>
+              <div class="post-time">${formatTime(post.createdAt)}</div>
+            </div>
+          </div>
+          <div class="post-content">${post.content}</div>
+          ${post.image ? `<img src="${post.image}" class="post-image">` : ''}
+          <div class="post-actions" onclick="event.stopPropagation()">
+            <button class="post-action-btn ${post.likedBy.includes(user.id) ? 'liked' : ''}" onclick="toggleLike('${post.id}')">
+              <span class="action-icon">❤️</span>
+              <span class="action-count">${post.likes}</span>
+            </button>
+            <button class="post-action-btn">
+              <span class="action-icon">💬</span>
+              <span class="action-count">${post.comments.length}</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      }
+
+      function updateForumStats() {
+        const posts = getForumPosts();
+        const totalLikes = posts.reduce((sum, p) => sum + p.likes, 0);
+        const today = new Date().toDateString();
+        const lastCommentDate = localStorage.getItem('lastCommentRewardDate');
+        const todayCommentScore = lastCommentDate === today ? parseFloat(localStorage.getItem('todayCommentScore') || '0') : 0;
+
+        document.getElementById('forumPostCount').textContent = posts.length;
+        document.getElementById('forumLikeCount').textContent = totalLikes;
+        document.getElementById('forumTodayCommentScore').textContent = todayCommentScore.toFixed(1);
+      }
+
+      function showRewardNotification(message) {
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+        color: white;
+        padding: 20px 30px;
+        border-radius: 16px;
+        font-size: 18px;
+        font-weight: 600;
+        z-index: 99999;
+        animation: rewardPopIn 0.5s ease;
+        box-shadow: 0 10px 40px rgba(52, 211, 153, 0.4);
+      `;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+        setTimeout(() => {
+          notification.style.animation = 'rewardPopOut 0.3s ease';
+          setTimeout(() => notification.remove(), 300);
+        }, 2000);
+      }
+
+      const style = document.createElement('style');
+      style.textContent = `
+      @keyframes rewardPopIn {
+        0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+        50% { transform: translate(-50%, -50%) scale(1.1); }
+        100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+      }
+      @keyframes rewardPopOut {
+        0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+      }
+    `;
+      document.head.appendChild(style);
+
+      function initPage() {
+        checkLoginStatus();
+        updatePointsDisplay();
+        updateSchoolStats();
+        showLeaderboard();
+        renderHonors();
+        renderPointsHistory();
+        updatePlateDisplay();
+        renderForumPosts();
+        updateForumStats();
+
+        document.getElementById('profileDays').textContent = Math.max(
+          UserData.getConsecutiveDays(),
+          UserData.getPlateStreak(),
+          1
+        );
+      }
+
+      setTimeout(() => userInput.focus(), 300);
+      initPage();
+    </script>
+</body>
+
+</html>Data.getConsecutiveDays(),
+UserData.getPlateStreak(),
+1
+);
+}
+
+setTimeout(() => userInput.focus(), 300);
+initPage();
+</script>
+</body>
+
+</html>

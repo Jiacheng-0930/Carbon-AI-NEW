@@ -1,0 +1,20 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/checkin/checkin",
+    "pages/plate/plate",
+    "pages/forum/forum",
+    "pages/honor/honor",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#10b981",
+    "navigationBarTitleText": "碳普惠助手",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f0fdf4"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

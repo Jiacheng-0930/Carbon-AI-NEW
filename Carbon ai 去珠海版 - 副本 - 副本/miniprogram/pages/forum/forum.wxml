@@ -1,0 +1,104 @@
+<view class="container">
+  <view class="page-header">
+    <button class="back-btn" bindtap="goHome">← 返回首页</button>
+    <view class="page-title">🌱 绿色贴吧</view>
+  </view>
+
+  <view class="section-card">
+    <view class="section-title">
+      <text>🌱</text>
+      <text>绿色贴吧</text>
+    </view>
+
+    <view class="forum-rules">
+      <view class="forum-rules-title">📋 发帖规则</view>
+      <view class="forum-rules-content">
+        上传绿色实况照片/视频（步行、骑行、光盘行动、垃圾分类等），每篇帖子需搭配文字描述
+      </view>
+      <view class="forum-rules-title">🎁 积分激励</view>
+      <view class="forum-rules-content">
+        • 帖子获5个赞 → +2碳积分<br/>
+        • 有效评论 → +0.5碳积分（每日上限1积分）
+      </view>
+    </view>
+
+    <button class="action-btn" bindtap="openCreatePost">✏️ 发布绿色实况</button>
+
+    <view class="forum-stats">
+      <view class="forum-stat-item">
+        <view class="forum-stat-value">{{postCount}}</view>
+        <view class="forum-stat-label">帖子数</view>
+      </view>
+      <view class="forum-stat-item">
+        <view class="forum-stat-value">{{likeCount}}</view>
+        <view class="forum-stat-label">获赞数</view>
+      </view>
+      <view class="forum-stat-item">
+        <view class="forum-stat-value">{{todayCommentScore}}</view>
+        <view class="forum-stat-label">今日评论积分</view>
+      </view>
+    </view>
+
+    <view class="forum-posts">
+      <view wx:if="{{posts.length === 0}}" class="empty-state">
+        <text class="empty-icon">🌱</text>
+        <text class="empty-text">还没有帖子，快来发布第一条吧！</text>
+      </view>
+      <view wx:for="{{posts}}" wx:key="id" class="forum-post">
+        <view class="post-header">
+          <view class="post-avatar">{{item.avatar}}</view>
+          <view class="post-info">
+            <view class="post-author">{{item.author}}</view>
+            <view class="post-time">{{item.time}}</view>
+          </view>
+        </view>
+        <view class="post-content">{{item.content}}</view>
+        <image wx:if="{{item.image}}" class="post-image" src="{{item.image}}" mode="aspectFill"></image>
+        <view class="post-actions">
+          <button class="post-action-btn {{item.isLiked ? 'liked' : ''}}" bindtap="toggleLike" data-id="{{item.id}}">
+            <text class="action-icon">❤️</text>
+            <text class="action-count">{{item.likes}}</text>
+            <text>赞</text>
+          </button>
+          <button class="post-action-btn" bindtap="toggleComment" data-id="{{item.id}}">
+            <text class="action-icon">💬</text>
+            <text class="action-count">{{item.comments ? item.comments.length : 0}}</text>
+            <text>评论</text>
+          </button>
+        </view>
+        <view wx:if="{{item.showComments}}" class="comment-section">
+          <view class="comment-input-area">
+            <input class="comment-input" placeholder="写下你的评论..." bindconfirm="submitComment" data-id="{{item.id}}" data-postindex="{{index}}" data-value="{{commentValues[index] || ''}}" value="{{commentValues[index] || ''}}" bindinput="onCommentInput" data-index="{{index}}"></input>
+          </view>
+          <view class="comment-list" wx:if="{{item.comments && item.comments.length > 0}}">
+            <view class="comment-item" wx:for="{{item.comments}}" wx:for-item="comment" wx:key="id">
+              <view class="comment-avatar">{{comment.avatar}}</view>
+              <view class="comment-content">
+                <view class="comment-author">{{comment.author}}</view>
+                <view class="comment-text">{{comment.text}}</view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view wx:if="{{showCreateModal}}" class="modal-overlay" bindtap="closeCreatePost">
+  <view class="modal forum-modal" catchtap="empty">
+    <view class="modal-header">
+      <text>发布绿色实况</text>
+      <button class="modal-close" bindtap="closeCreatePost">×</button>
+    </view>
+    <view class="photo-upload" bindtap="choosePostImage">
+      <image wx:if="{{postImage}}" class="upload-preview" src="{{postImage}}" mode="aspectFill"></image>
+      <view wx:else class="upload-placeholder">
+        <text class="upload-icon">📷</text>
+        <text class="upload-text">点击添加照片/视频</text>
+      </view>
+    </view>
+    <textarea class="post-textarea" placeholder="分享你的绿色生活..." value="{{postContent}}" bindinput="onPostInput"></textarea>
+    <button class="action-btn" bindtap="submitPost" disabled="{{!canSubmitPost}}">发布</button>
+  </view>
+</view>

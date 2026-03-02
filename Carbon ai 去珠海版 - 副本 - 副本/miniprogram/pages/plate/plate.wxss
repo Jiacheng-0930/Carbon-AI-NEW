@@ -1,0 +1,115 @@
+.page-header {
+  background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 32rpx rgba(74, 222, 128, 0.2);
+}
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  padding: 12rpx 24rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  margin-bottom: 16rpx;
+}
+
+.page-title {
+  color: white;
+  font-size: 36rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.streak-badge {
+  font-size: 22rpx;
+  color: #f59e0b;
+  margin-top: 8rpx;
+  font-weight: 600;
+}
+
+.photo-section {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24rpx;
+  margin: 30rpx 0;
+}
+
+.photo-box {
+  aspect-ratio: 1;
+  background: #f8fafc;
+  border: 4rpx dashed #cbd5e1;
+  border-radius: 24rpx;
+  overflow: hidden;
+  position: relative;
+}
+
+.photo-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: #94a3b8;
+}
+
+.photo-icon {
+  font-size: 80rpx;
+  margin-bottom: 16rpx;
+}
+
+.photo-label {
+  font-size: 26rpx;
+}
+
+.photo-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.submit-btn {
+  margin: 20rpx 0;
+}
+
+.submit-btn[disabled] {
+  opacity: 0.5;
+  background: #94a3b8;
+}
+
+.rule-tip {
+  font-size: 24rpx;
+  color: #64748b;
+  line-height: 1.6;
+  margin-top: 20rpx;
+}
+
+.record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx 32rpx;
+  background: #f8fafc;
+  border-radius: 20rpx;
+  border-left: 6rpx solid #4ade80;
+}
+
+.record-date {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: #334155;
+}
+
+.record-count {
+  font-size: 26rpx;
+  color: #065f46;
+  font-weight: 600;
+}

@@ -1,0 +1,170 @@
+.page-header {
+  background: linear-gradient(135deg, #4ade80 0%, #16a34a 100%);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 8rpx 32rpx rgba(74, 222, 128, 0.2);
+}
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2rpx solid rgba(255, 255, 255, 0.3);
+  padding: 12rpx 24rpx;
+  border-radius: 40rpx;
+  font-size: 26rpx;
+  margin-bottom: 16rpx;
+}
+
+.page-title {
+  color: white;
+  font-size: 36rpx;
+  font-weight: 700;
+  text-align: center;
+}
+
+.honor-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24rpx;
+  margin-bottom: 40rpx;
+}
+
+.honor-stat-item {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  padding: 40rpx 32rpx;
+  border-radius: 24rpx;
+  text-align: center;
+  border: 2rpx solid rgba(74, 222, 128, 0.3);
+}
+
+.honor-stat-value {
+  display: block;
+  font-size: 56rpx;
+  font-weight: 800;
+  color: #065f46;
+  margin-bottom: 8rpx;
+}
+
+.honor-stat-label {
+  display: block;
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.honor-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24rpx;
+}
+
+.honor-item {
+  background: linear-gradient(145deg, #ffffff 0%, #f0fdf4 100%);
+  border-radius: 24rpx;
+  padding: 32rpx 24rpx;
+  text-align: center;
+  border: 3rpx solid #dcfce7;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.honor-item.locked {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+  opacity: 0.6;
+}
+
+.honor-icon {
+  font-size: 72rpx;
+  margin-bottom: 12rpx;
+}
+
+.honor-item.locked .honor-icon {
+  filter: grayscale(100%);
+}
+
+.honor-name {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 8rpx;
+}
+
+.honor-desc {
+  font-size: 20rpx;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.honor-date {
+  font-size: 18rpx;
+  color: #065f46;
+  margin-top: 8rpx;
+  font-weight: 500;
+}
+
+.lock-icon {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  font-size: 28rpx;
+}
+
+.honor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.honor-list-item {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  padding: 28rpx 32rpx;
+  background: #f8fafc;
+  border-radius: 20rpx;
+  border-left: 6rpx solid #4ade80;
+}
+
+.honor-list-item.locked {
+  background: #f1f5f9;
+  border-left-color: #cbd5e1;
+  opacity: 0.7;
+}
+
+.honor-list-icon {
+  font-size: 56rpx;
+  width: 80rpx;
+  text-align: center;
+}
+
+.honor-list-item.locked .honor-list-icon {
+  filter: grayscale(100%);
+}
+
+.honor-list-info {
+  flex: 1;
+}
+
+.honor-list-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 6rpx;
+}
+
+.honor-list-desc {
+  font-size: 24rpx;
+  color: #64748b;
+}
+
+.honor-list-check {
+  font-size: 40rpx;
+  color: #4ade80;
+  font-weight: 700;
+}
+
+.honor-list-lock {
+  font-size: 32rpx;
+  color: #94a3b8;
+}
